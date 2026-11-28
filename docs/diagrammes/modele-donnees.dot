@@ -1,0 +1,19 @@
+digraph G {
+ graph [rankdir=LR,bgcolor=white,nodesep=.5,ranksep=1.3,splines=true];
+ node [shape=record,style="filled",fillcolor="#F6F9FC",color="#A4B4C6",fontname="DejaVu Sans",fontsize=10];
+ edge [color="#6A7C93",fontname="DejaVu Sans",fontsize=9,dir=none,labelfontsize=9,labelfontname="DejaVu Sans"];
+ user [label="{UTILISATEUR  (AssetCare User Setup)|UserID (PK)\lNavUserName  (valeur de USERID())\lDisplayName\lEmail  (compte Microsoft 365)\lRole  (EMPLOYE / TECHNICIEN / RESPONSABLE_IT / SERVICE)\lActive\l}"];
+ asset [label="{EQUIPEMENT|AssetID (PK)\lLabel\lCategory\lLocation\lCondition  (Actif / En réparation)\lAssignedUserID (FK)\l}"];
+ ticket [label="{TICKET|TicketID (PK)\lAssetID (FK)\lRequesterID (FK)\lApproverID (FK, 0..1)\lAssignedTechnicianID (FK, 0..1)\lDescription, Priority, Status\lCreatedAt, SubmittedAt, ApprovedAt\lAssignedAt, ResolvedAt, ClosedAt\lRefusalReason\l}"];
+ inter [label="{INTERVENTION|InterventionID (PK)\lTicketID (FK)\lTechnicianID (FK)\lStartedAt, FinishedAt\lWorkSummary\lCost\l}"];
+ log [label="{JOURNAL_TICKET  (AssetCare Ticket Log)|EventID (PK)\lTicketID (FK)\lActorID (FK)\lEventType  (Statut / Notification / Relance / Erreur / AccesRefuse)\lOldStatus, NewStatus\lEventAt, Comment\l}"];
+ user->asset [taillabel="1",headlabel="0..*",label="est responsable de"];
+ user->ticket [taillabel="1",headlabel="0..*",label="déclare (demandeur)"];
+ user->ticket [taillabel="0..1",headlabel="0..*",label="approuve"];
+ user->ticket [taillabel="0..1",headlabel="0..*",label="est affecté (technicien)"];
+ user->inter [taillabel="1",headlabel="0..*",label="réalise"];
+ user->log [taillabel="1",headlabel="0..*",label="est l'acteur de"];
+ asset->ticket [taillabel="1",headlabel="0..*",label="concerne"];
+ ticket->inter [taillabel="1",headlabel="0..*",label="contient"];
+ ticket->log [taillabel="1",headlabel="0..*",label="trace"];
+}

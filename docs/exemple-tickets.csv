@@ -1,0 +1,2 @@
+TicketID,AssetID,RequesterID,Priority,Status,Description
+TCK-001,PC-024,EMP-001,Haute,En attente d’approbation,Ordinateur ne démarre pas

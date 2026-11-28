@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "Employé" as E
+actor "Responsable IT" as R
+actor "Technicien" as T
+actor "Power Automate" as A
+rectangle "AssetCare" {
+ usecase "Consulter ses équipements" as U1
+ usecase "Gérer ses brouillons" as U2
+ usecase "Soumettre et suivre un ticket" as U3
+ usecase "Choisir un équipement" as U3a
+ usecase "Traiter une demande" as U4
+ usecase "Refuser avec motif" as U4a
+ usecase "Affecter un technicien" as U5
+ usecase "Clôturer un ticket" as U6
+ usecase "Gérer les équipements" as U7
+ usecase "Consulter le rapport" as U8
+ usecase "Consulter ses tickets affectés" as U9
+ usecase "Documenter l'intervention" as U10
+ usecase "Notifier" as U11
+ usecase "Relancer" as U12
+}
+E --> U1
+E --> U2
+E --> U3
+U3 ..> U3a : <<include>>
+R --> U4
+U4a ..> U4 : <<extend>>
+R --> U5
+R --> U6
+R --> U7
+R --> U8
+T --> U9
+T --> U10
+A --> U11
+A --> U12
+@enduml

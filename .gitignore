@@ -1,0 +1,11 @@
+# Secrets et environnements locaux
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/

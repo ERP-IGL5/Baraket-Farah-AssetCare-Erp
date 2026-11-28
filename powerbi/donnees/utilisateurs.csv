@@ -1,0 +1,15 @@
+﻿UserID,DisplayName,Role,Email
+EMP-001,Employé démo 01,EMPLOYE,employe01@example.invalid
+EMP-002,Employé démo 02,EMPLOYE,employe02@example.invalid
+EMP-003,Employé démo 03,EMPLOYE,employe03@example.invalid
+EMP-004,Employé démo 04,EMPLOYE,employe04@example.invalid
+EMP-005,Employé démo 05,EMPLOYE,employe05@example.invalid
+EMP-006,Employé démo 06,EMPLOYE,employe06@example.invalid
+EMP-007,Employé démo 07,EMPLOYE,employe07@example.invalid
+EMP-008,Employé démo 08,EMPLOYE,employe08@example.invalid
+TECH-001,Technicien démo 01,TECHNICIEN,technicien01@example.invalid
+TECH-002,Technicien démo 02,TECHNICIEN,technicien02@example.invalid
+TECH-003,Technicien démo 03,TECHNICIEN,technicien03@example.invalid
+TECH-004,Technicien démo 04,TECHNICIEN,technicien04@example.invalid
+MAN-001,Responsable démo 01,RESPONSABLE_IT,responsable01@example.invalid
+MAN-002,Responsable démo 02,RESPONSABLE_IT,responsable02@example.invalid

@@ -1,0 +1,4 @@
+AssetID,Label,Category,Location,Condition,AssignedUserID
+PC-024,Portable Dell fictif,Ordinateur,Bureau 204,En panne,EMP-001
+IMP-008,Imprimante fictive,Imprimante,Accueil,Actif,EMP-002
+SCN-003,Scanner fictif,Scanner,Archives,Actif,EMP-003

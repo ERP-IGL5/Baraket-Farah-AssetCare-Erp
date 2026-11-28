@@ -1,0 +1,580 @@
+Screens:
+  ScrAccueil:
+    Properties:
+      Fill: =RGBA(247, 244, 251, 1)
+    Children:
+    - acc_Menu:
+        Control: Rectangle@2.3.0
+        Properties:
+          Fill: =RGBA(59, 31, 107, 1)
+          X: =0
+          Y: =0
+          Width: =If(Parent.Width < 900, 64, 220)
+          Height: =Parent.Height
+    - acc_Logo:
+        Control: Image@2.2.3
+        Properties:
+          Image: ='assetcare-logo-clair'
+          X: =If(Parent.Width < 900, 14, 16)
+          Y: =66
+          Width: =36
+          Height: =36
+    - acc_Marque:
+        Control: Label@2.5.1
+        Properties:
+          Text: ="AssetCare"
+          Font: =Font.'Segoe UI'
+          Size: =22
+          Color: =RGBA(255, 255, 255, 1)
+          X: =60
+          Y: =66
+          Width: =150
+          Height: =36
+          FontWeight: =FontWeight.Semibold
+          Visible: =Parent.Width >= 900
+    - acc_Nav1:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =If(Parent.Width < 900, "", "Accueil")
+          Fill: =RGBA(227, 181, 58, 1)
+          Color: =RGBA(42, 20, 80, 1)
+          HoverFill: =RGBA(227, 181, 58, 1)
+          PressedFill: =RGBA(227, 181, 58, 1)
+          Font: =Font.'Segoe UI'
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          X: =If(Parent.Width < 900, 8, 12)
+          Y: =164
+          Width: =If(Parent.Width < 900, 48, 196)
+          Height: =44
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =0
+          BorderColor: =RGBA(227, 181, 58, 1)
+          Align: =Align.Left
+          PaddingLeft: =If(Parent.Width < 900, 0, 40)
+          PaddingRight: =4
+          OnSelect: =Navigate(ScrAccueil, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "EMPLOYE") || (Text(gMoi.Role) = "TECHNICIEN") || (Text(gMoi.Role) = "RESPONSABLE_IT")
+    - acc_Ico1:
+        Control: Classic/Icon@2.5.0
+        Properties:
+          Icon: =Icon.Home
+          Color: =RGBA(42, 20, 80, 1)
+          X: =If(Parent.Width < 900, 22, 24)
+          Y: =176
+          Width: =20
+          Height: =20
+          OnSelect: =Navigate(ScrAccueil, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "EMPLOYE") || (Text(gMoi.Role) = "TECHNICIEN") || (Text(gMoi.Role) = "RESPONSABLE_IT")
+    - acc_Nav2:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =If(Parent.Width < 900, "", If((Text(gMoi.Role) = "RESPONSABLE_IT"), "Équipements", "Mes équipements"))
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(237, 229, 250, 1)
+          HoverFill: =RGBA(0, 0, 0, 0)
+          PressedFill: =RGBA(0, 0, 0, 0)
+          Font: =Font.'Segoe UI'
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          X: =If(Parent.Width < 900, 8, 12)
+          Y: =216
+          Width: =If(Parent.Width < 900, 48, 196)
+          Height: =44
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =0
+          BorderColor: =RGBA(0, 0, 0, 0)
+          Align: =Align.Left
+          PaddingLeft: =If(Parent.Width < 900, 0, 40)
+          PaddingRight: =4
+          OnSelect: =Navigate(ScrEquipements, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "EMPLOYE") || (Text(gMoi.Role) = "RESPONSABLE_IT")
+    - acc_Ico2:
+        Control: Classic/Icon@2.5.0
+        Properties:
+          Icon: =Icon.Settings
+          Color: =RGBA(237, 229, 250, 1)
+          X: =If(Parent.Width < 900, 22, 24)
+          Y: =228
+          Width: =20
+          Height: =20
+          OnSelect: =Navigate(ScrEquipements, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "EMPLOYE") || (Text(gMoi.Role) = "RESPONSABLE_IT")
+    - acc_Nav3:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =If(Parent.Width < 900, "", "Nouveau ticket")
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(237, 229, 250, 1)
+          HoverFill: =RGBA(0, 0, 0, 0)
+          PressedFill: =RGBA(0, 0, 0, 0)
+          Font: =Font.'Segoe UI'
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          X: =If(Parent.Width < 900, 8, 12)
+          Y: =268
+          Width: =If(Parent.Width < 900, 48, 196)
+          Height: =44
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =0
+          BorderColor: =RGBA(0, 0, 0, 0)
+          Align: =Align.Left
+          PaddingLeft: =If(Parent.Width < 900, 0, 40)
+          PaddingRight: =4
+          OnSelect: =Navigate(ScrNouveauTicket, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "EMPLOYE")
+    - acc_Ico3:
+        Control: Classic/Icon@2.5.0
+        Properties:
+          Icon: =Icon.Add
+          Color: =RGBA(237, 229, 250, 1)
+          X: =If(Parent.Width < 900, 22, 24)
+          Y: =280
+          Width: =20
+          Height: =20
+          OnSelect: =Navigate(ScrNouveauTicket, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "EMPLOYE")
+    - acc_Nav4:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =If(Parent.Width < 900, "", If((Text(gMoi.Role) = "RESPONSABLE_IT"), "Tous les tickets", "Mes tickets"))
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(237, 229, 250, 1)
+          HoverFill: =RGBA(0, 0, 0, 0)
+          PressedFill: =RGBA(0, 0, 0, 0)
+          Font: =Font.'Segoe UI'
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          X: =If(Parent.Width < 900, 8, 12)
+          Y: =320
+          Width: =If(Parent.Width < 900, 48, 196)
+          Height: =44
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =0
+          BorderColor: =RGBA(0, 0, 0, 0)
+          Align: =Align.Left
+          PaddingLeft: =If(Parent.Width < 900, 0, 40)
+          PaddingRight: =4
+          OnSelect: =Navigate(ScrMesTickets, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "EMPLOYE") || (Text(gMoi.Role) = "RESPONSABLE_IT")
+    - acc_Ico4:
+        Control: Classic/Icon@2.5.0
+        Properties:
+          Icon: =Icon.DetailList
+          Color: =RGBA(237, 229, 250, 1)
+          X: =If(Parent.Width < 900, 22, 24)
+          Y: =332
+          Width: =20
+          Height: =20
+          OnSelect: =Navigate(ScrMesTickets, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "EMPLOYE") || (Text(gMoi.Role) = "RESPONSABLE_IT")
+    - acc_Nav5:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =If(Parent.Width < 900, "", "À valider")
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(237, 229, 250, 1)
+          HoverFill: =RGBA(0, 0, 0, 0)
+          PressedFill: =RGBA(0, 0, 0, 0)
+          Font: =Font.'Segoe UI'
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          X: =If(Parent.Width < 900, 8, 12)
+          Y: =372
+          Width: =If(Parent.Width < 900, 48, 196)
+          Height: =44
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =0
+          BorderColor: =RGBA(0, 0, 0, 0)
+          Align: =Align.Left
+          PaddingLeft: =If(Parent.Width < 900, 0, 40)
+          PaddingRight: =4
+          OnSelect: =Navigate(ScrAValider, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "RESPONSABLE_IT")
+    - acc_Ico5:
+        Control: Classic/Icon@2.5.0
+        Properties:
+          Icon: =Icon.Check
+          Color: =RGBA(237, 229, 250, 1)
+          X: =If(Parent.Width < 900, 22, 24)
+          Y: =384
+          Width: =20
+          Height: =20
+          OnSelect: =Navigate(ScrAValider, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "RESPONSABLE_IT")
+    - acc_Nav6:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =If(Parent.Width < 900, "", "Mes interventions")
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(237, 229, 250, 1)
+          HoverFill: =RGBA(0, 0, 0, 0)
+          PressedFill: =RGBA(0, 0, 0, 0)
+          Font: =Font.'Segoe UI'
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          X: =If(Parent.Width < 900, 8, 12)
+          Y: =424
+          Width: =If(Parent.Width < 900, 48, 196)
+          Height: =44
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =0
+          BorderColor: =RGBA(0, 0, 0, 0)
+          Align: =Align.Left
+          PaddingLeft: =If(Parent.Width < 900, 0, 40)
+          PaddingRight: =4
+          OnSelect: =Navigate(ScrMesInterventions, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "TECHNICIEN")
+    - acc_Ico6:
+        Control: Classic/Icon@2.5.0
+        Properties:
+          Icon: =Icon.Edit
+          Color: =RGBA(237, 229, 250, 1)
+          X: =If(Parent.Width < 900, 22, 24)
+          Y: =436
+          Width: =20
+          Height: =20
+          OnSelect: =Navigate(ScrMesInterventions, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "TECHNICIEN")
+    - acc_User:
+        Control: Label@2.5.1
+        Properties:
+          Text: =gMoi.DisplayName & " — " & Text(gMoi.Role)
+          Font: =Font.'Segoe UI'
+          Size: =13
+          Color: =RGBA(237, 229, 250, 1)
+          X: =16
+          Y: =Parent.Height - 60
+          Width: =acc_Menu.Width - 32
+          Height: =44
+          Visible: =Parent.Width >= 900
+    - acc_Zone:
+        Control: Rectangle@2.3.0
+        Properties:
+          Fill: =RGBA(0, 0, 0, 0)
+          X: =acc_Menu.Width + If(Parent.Width < 900, 16, 32)
+          Y: =110
+          Width: =Parent.Width - acc_Menu.Width - 2 * (If(Parent.Width < 900, 16, 32))
+          Height: =Parent.Height - 142
+          Visible: =false
+    - acc_Titre:
+        Control: Label@2.5.1
+        Properties:
+          Text: ="Accueil"
+          Font: =Font.'Segoe UI'
+          Size: =30
+          Color: =RGBA(22, 32, 47, 1)
+          X: =acc_Zone.X
+          Y: =20
+          Width: =acc_Zone.Width
+          Height: =44
+          FontWeight: =FontWeight.Semibold
+    - acc_Sous:
+        Control: Label@2.5.1
+        Properties:
+          Text: ="Bonjour " & gMoi.DisplayName & ". Voici où en sont vos tickets."
+          Font: =Font.'Segoe UI'
+          Size: =15
+          Color: =RGBA(91, 103, 120, 1)
+          X: =acc_Zone.X
+          Y: =70
+          Width: =acc_Zone.Width
+          Height: =24
+    - acc_K0:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =""
+          Fill: =RGBA(255, 255, 255, 1)
+          HoverFill: =RGBA(255, 255, 255, 1)
+          PressedFill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(226, 219, 238, 1)
+          BorderThickness: =1
+          DisplayMode: =DisplayMode.View
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          X: =If(Parent.Width < 900, acc_Zone.X, acc_Zone.X + 0 * ((acc_Zone.Width - 48) / 3 + 24))
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 0 * 136, acc_Zone.Y)
+          Width: =If(Parent.Width < 900, acc_Zone.Width, (acc_Zone.Width - 48) / 3)
+          Height: =120
+    - acc_KT0:
+        Control: Label@2.5.1
+        Properties:
+          Text: ="Mes tickets en cours"
+          Font: =Font.'Segoe UI'
+          Size: =15
+          Color: =RGBA(91, 103, 120, 1)
+          X: =If(Parent.Width < 900, acc_Zone.X, acc_Zone.X + 0 * ((acc_Zone.Width - 48) / 3 + 24)) + 20
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 0 * 136, acc_Zone.Y) + 16
+          Width: =If(Parent.Width < 900, acc_Zone.Width, (acc_Zone.Width - 48) / 3) - 40
+          Height: =28
+    - acc_KV0:
+        Control: Label@2.5.1
+        Properties:
+          Text: =CountRows(Filter(Sort(Filter(Tickets, RequesterID = gMoi.UserID), CreatedAt, SortOrder.Descending), Text(Status) in ["Affecté", "En cours"]))
+          Font: =Font.'Segoe UI'
+          Size: =40
+          Color: =RGBA(109, 40, 217, 1)
+          X: =If(Parent.Width < 900, acc_Zone.X, acc_Zone.X + 0 * ((acc_Zone.Width - 48) / 3 + 24)) + 20
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 0 * 136, acc_Zone.Y) + 48
+          Width: =If(Parent.Width < 900, acc_Zone.Width, (acc_Zone.Width - 48) / 3) - 40
+          Height: =56
+          FontWeight: =FontWeight.Semibold
+    - acc_K1:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =""
+          Fill: =RGBA(255, 255, 255, 1)
+          HoverFill: =RGBA(255, 255, 255, 1)
+          PressedFill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(226, 219, 238, 1)
+          BorderThickness: =1
+          DisplayMode: =DisplayMode.View
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          X: =If(Parent.Width < 900, acc_Zone.X, acc_Zone.X + 1 * ((acc_Zone.Width - 48) / 3 + 24))
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 1 * 136, acc_Zone.Y)
+          Width: =If(Parent.Width < 900, acc_Zone.Width, (acc_Zone.Width - 48) / 3)
+          Height: =120
+    - acc_KT1:
+        Control: Label@2.5.1
+        Properties:
+          Text: ="En attente d'approbation"
+          Font: =Font.'Segoe UI'
+          Size: =15
+          Color: =RGBA(91, 103, 120, 1)
+          X: =If(Parent.Width < 900, acc_Zone.X, acc_Zone.X + 1 * ((acc_Zone.Width - 48) / 3 + 24)) + 20
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 1 * 136, acc_Zone.Y) + 16
+          Width: =If(Parent.Width < 900, acc_Zone.Width, (acc_Zone.Width - 48) / 3) - 40
+          Height: =28
+    - acc_KV1:
+        Control: Label@2.5.1
+        Properties:
+          Text: =CountRows(Filter(Sort(Filter(Tickets, RequesterID = gMoi.UserID), CreatedAt, SortOrder.Descending), Text(Status) = "En attente d'approbation"))
+          Font: =Font.'Segoe UI'
+          Size: =40
+          Color: =RGBA(109, 40, 217, 1)
+          X: =If(Parent.Width < 900, acc_Zone.X, acc_Zone.X + 1 * ((acc_Zone.Width - 48) / 3 + 24)) + 20
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 1 * 136, acc_Zone.Y) + 48
+          Width: =If(Parent.Width < 900, acc_Zone.Width, (acc_Zone.Width - 48) / 3) - 40
+          Height: =56
+          FontWeight: =FontWeight.Semibold
+    - acc_K2:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =""
+          Fill: =RGBA(255, 255, 255, 1)
+          HoverFill: =RGBA(255, 255, 255, 1)
+          PressedFill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(226, 219, 238, 1)
+          BorderThickness: =1
+          DisplayMode: =DisplayMode.View
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          X: =If(Parent.Width < 900, acc_Zone.X, acc_Zone.X + 2 * ((acc_Zone.Width - 48) / 3 + 24))
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 2 * 136, acc_Zone.Y)
+          Width: =If(Parent.Width < 900, acc_Zone.Width, (acc_Zone.Width - 48) / 3)
+          Height: =120
+    - acc_KT2:
+        Control: Label@2.5.1
+        Properties:
+          Text: =If((Text(gMoi.Role) = "RESPONSABLE_IT"), "Résolus à clôturer", "Mes tickets résolus")
+          Font: =Font.'Segoe UI'
+          Size: =15
+          Color: =RGBA(91, 103, 120, 1)
+          X: =If(Parent.Width < 900, acc_Zone.X, acc_Zone.X + 2 * ((acc_Zone.Width - 48) / 3 + 24)) + 20
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 2 * 136, acc_Zone.Y) + 16
+          Width: =If(Parent.Width < 900, acc_Zone.Width, (acc_Zone.Width - 48) / 3) - 40
+          Height: =28
+    - acc_KV2:
+        Control: Label@2.5.1
+        Properties:
+          Text: =CountRows(If((Text(gMoi.Role) = "RESPONSABLE_IT"), Filter(Tickets, Text(Status) = "Résolu"), Filter(Sort(Filter(Tickets, RequesterID = gMoi.UserID), CreatedAt, SortOrder.Descending), Text(Status) = "Résolu")))
+          Font: =Font.'Segoe UI'
+          Size: =40
+          Color: =RGBA(109, 40, 217, 1)
+          X: =If(Parent.Width < 900, acc_Zone.X, acc_Zone.X + 2 * ((acc_Zone.Width - 48) / 3 + 24)) + 20
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 2 * 136, acc_Zone.Y) + 48
+          Width: =If(Parent.Width < 900, acc_Zone.Width, (acc_Zone.Width - 48) / 3) - 40
+          Height: =56
+          FontWeight: =FontWeight.Semibold
+    - acc_Act:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: =""
+          Fill: =RGBA(255, 255, 255, 1)
+          HoverFill: =RGBA(255, 255, 255, 1)
+          PressedFill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(226, 219, 238, 1)
+          BorderThickness: =1
+          DisplayMode: =DisplayMode.View
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          X: =acc_Zone.X
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 424, acc_Zone.Y + 152)
+          Width: =acc_Zone.Width
+          Height: =170
+    - acc_ActT:
+        Control: Label@2.5.1
+        Properties:
+          Text: ="Actions rapides"
+          Font: =Font.'Segoe UI'
+          Size: =20
+          Color: =RGBA(22, 32, 47, 1)
+          X: =acc_Zone.X + 20
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 424, acc_Zone.Y + 152) + 16
+          Width: =400
+          Height: =32
+          FontWeight: =FontWeight.Semibold
+    - acc_BtnNew:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: ="Nouveau ticket"
+          Fill: =RGBA(109, 40, 217, 1)
+          Color: =RGBA(255, 255, 255, 1)
+          HoverFill: =RGBA(109, 40, 217, 1)
+          PressedFill: =RGBA(109, 40, 217, 1)
+          Font: =Font.'Segoe UI'
+          Size: =15
+          FontWeight: =FontWeight.Semibold
+          X: =acc_Zone.X + 20
+          Y: =If(Parent.Width < 900, acc_Zone.Y + 424, acc_Zone.Y + 152) + 64
+          Width: =200
+          Height: =44
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =0
+          BorderColor: =RGBA(109, 40, 217, 1)
+          OnSelect: =Navigate(ScrNouveauTicket, ScreenTransition.None)
+          Visible: =(Text(gMoi.Role) = "EMPLOYE")
+    - acc_BtnMine:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: ="Voir mes tickets"
+          Fill: =RGBA(255, 255, 255, 1)
+          Color: =RGBA(109, 40, 217, 1)
+          HoverFill: =RGBA(255, 255, 255, 1)
+          PressedFill: =RGBA(255, 255, 255, 1)
+          Font: =Font.'Segoe UI'
+          Size: =15
+          FontWeight: =FontWeight.Semibold
+          X: =If(Parent.Width < 900, acc_Zone.X + 20, acc_Zone.X + 236)
+          Y: =If(Parent.Width < 900, If(Parent.Width < 900, acc_Zone.Y + 424, acc_Zone.Y + 152) + 116, If(Parent.Width < 900, acc_Zone.Y + 424, acc_Zone.Y + 152) + 64)
+          Width: =200
+          Height: =44
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =1
+          BorderColor: =RGBA(109, 40, 217, 1)
+          OnSelect: =Navigate(If((Text(gMoi.Role) = "RESPONSABLE_IT"), ScrAValider, (Text(gMoi.Role) = "TECHNICIEN"), ScrMesInterventions, ScrMesTickets), ScreenTransition.None)
+    - acc_DemoT:
+        Control: Label@2.5.1
+        Properties:
+          Text: ="Mode démonstration, voir l'application en tant que"
+          Font: =Font.'Segoe UI'
+          Size: =13
+          Color: =RGBA(91, 103, 120, 1)
+          X: =acc_Zone.X + 20
+          Y: =acc_Act.Y + acc_Act.Height + 24
+          Width: =500
+          Height: =32
+          FontWeight: =FontWeight.Semibold
+          Visible: =gModeDemo
+    - acc_Demo1:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: ="Employé"
+          Fill: =If(gMoi.UserID = "EMP-001", RGBA(109, 40, 217, 1), RGBA(255, 255, 255, 1))
+          Color: =If(gMoi.UserID = "EMP-001", RGBA(255, 255, 255, 1), RGBA(22, 32, 47, 1))
+          HoverFill: =If(gMoi.UserID = "EMP-001", RGBA(109, 40, 217, 1), RGBA(255, 255, 255, 1))
+          PressedFill: =If(gMoi.UserID = "EMP-001", RGBA(109, 40, 217, 1), RGBA(255, 255, 255, 1))
+          Font: =Font.'Segoe UI'
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          X: =acc_Zone.X + 20 + 0 * 162
+          Y: =acc_Act.Y + acc_Act.Height + 64
+          Width: =150
+          Height: =40
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =1
+          BorderColor: =RGBA(226, 219, 238, 1)
+          OnSelect: =Set(gMoi, LookUp(Users, UserID = "EMP-001"))
+          Visible: =gModeDemo
+    - acc_Demo2:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: ="Technicien"
+          Fill: =If(gMoi.UserID = "TECH-001", RGBA(109, 40, 217, 1), RGBA(255, 255, 255, 1))
+          Color: =If(gMoi.UserID = "TECH-001", RGBA(255, 255, 255, 1), RGBA(22, 32, 47, 1))
+          HoverFill: =If(gMoi.UserID = "TECH-001", RGBA(109, 40, 217, 1), RGBA(255, 255, 255, 1))
+          PressedFill: =If(gMoi.UserID = "TECH-001", RGBA(109, 40, 217, 1), RGBA(255, 255, 255, 1))
+          Font: =Font.'Segoe UI'
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          X: =acc_Zone.X + 20 + 1 * 162
+          Y: =acc_Act.Y + acc_Act.Height + 64
+          Width: =150
+          Height: =40
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =1
+          BorderColor: =RGBA(226, 219, 238, 1)
+          OnSelect: =Set(gMoi, LookUp(Users, UserID = "TECH-001"))
+          Visible: =gModeDemo
+    - acc_Demo3:
+        Control: Classic/Button@2.2.0
+        Properties:
+          Text: ="Responsable IT"
+          Fill: =If(gMoi.UserID = "MAN-001", RGBA(109, 40, 217, 1), RGBA(255, 255, 255, 1))
+          Color: =If(gMoi.UserID = "MAN-001", RGBA(255, 255, 255, 1), RGBA(22, 32, 47, 1))
+          HoverFill: =If(gMoi.UserID = "MAN-001", RGBA(109, 40, 217, 1), RGBA(255, 255, 255, 1))
+          PressedFill: =If(gMoi.UserID = "MAN-001", RGBA(109, 40, 217, 1), RGBA(255, 255, 255, 1))
+          Font: =Font.'Segoe UI'
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          X: =acc_Zone.X + 20 + 2 * 162
+          Y: =acc_Act.Y + acc_Act.Height + 64
+          Width: =150
+          Height: =40
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          BorderThickness: =1
+          BorderColor: =RGBA(226, 219, 238, 1)
+          OnSelect: =Set(gMoi, LookUp(Users, UserID = "MAN-001"))
+          Visible: =gModeDemo

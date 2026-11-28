@@ -1,0 +1,18 @@
+
+digraph G {
+ rankdir=TB; bgcolor="white"; nodesep=.27; ranksep=.37; splines=ortho;
+ node [fontname="DejaVu Sans",fontsize=11,style="rounded,filled",shape=box,color="#BAC8D8",fillcolor="#EDF3F8"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#5C6C83"];
+ start [label="Employé : saisir et soumettre ticket",fillcolor="#DCECF9"];
+ attente [label="NAV : en attente d'approbation"];
+ decision [label="Responsable : approuver ?",shape=diamond,fillcolor="#FFF1C8"];
+ refus [label="Refusé + motif ; notification",fillcolor="#F9E3E3"];
+ affect [label="Approuvé ; affecter technicien"];
+ intervent [label="Technicien : réparer et saisir compte rendu"];
+ resolu [label="Ticket résolu"];
+ close [label="Responsable : vérifier et clôturer",fillcolor="#E0F2E9"];
+ start->attente->decision;
+ decision->refus [xlabel="Non"];
+ decision->affect [xlabel="Oui"];
+ affect->intervent->resolu->close;
+}

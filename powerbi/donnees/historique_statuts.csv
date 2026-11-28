@@ -1,0 +1,233 @@
+﻿EventID,TicketID,ActorID,OldStatus,NewStatus,ChangedAt,Comment
+EVT-0001,TCK-001,EMP-005,,Brouillon,2026-11-09 06:41:05,Transition démo
+EVT-0002,TCK-001,EMP-005,Brouillon,En attente d'approbation,2026-11-09 10:10:31,Transition démo
+EVT-0003,TCK-001,MAN-001,En attente d'approbation,Approuvé,2026-11-09 18:09:38,Transition démo
+EVT-0004,TCK-001,MAN-001,Approuvé,Affecté,2026-11-09 19:58:40,Transition démo
+EVT-0005,TCK-001,TECH-001,Affecté,En cours,2026-11-10 15:32:00,Transition démo
+EVT-0006,TCK-001,TECH-001,En cours,Résolu,2026-11-12 14:50:37,Transition démo
+EVT-0007,TCK-001,MAN-001,Résolu,Clôturé,2026-11-13 09:32:26,Transition démo
+EVT-0008,TCK-002,EMP-008,,Brouillon,2026-11-20 15:39:24,Transition démo
+EVT-0009,TCK-002,EMP-008,Brouillon,En attente d'approbation,2026-11-20 16:35:10,Transition démo
+EVT-0010,TCK-002,MAN-002,En attente d'approbation,Approuvé,2026-11-21 09:02:05,Transition démo
+EVT-0011,TCK-003,EMP-006,,Brouillon,2026-11-21 02:50:32,Transition démo
+EVT-0012,TCK-003,EMP-006,Brouillon,En attente d'approbation,2026-11-21 04:00:00,Transition démo
+EVT-0013,TCK-004,EMP-003,,Brouillon,2026-10-07 23:30:48,Transition démo
+EVT-0014,TCK-004,EMP-003,Brouillon,En attente d'approbation,2026-10-08 02:01:39,Transition démo
+EVT-0015,TCK-004,MAN-002,En attente d'approbation,Approuvé,2026-10-08 23:42:11,Transition démo
+EVT-0016,TCK-004,MAN-002,Approuvé,Affecté,2026-10-09 03:59:51,Transition démo
+EVT-0017,TCK-004,TECH-004,Affecté,En cours,2026-10-09 22:22:07,Transition démo
+EVT-0018,TCK-004,TECH-004,En cours,Résolu,2026-10-11 19:01:39,Transition démo
+EVT-0019,TCK-004,MAN-002,Résolu,Clôturé,2026-10-13 17:23:17,Transition démo
+EVT-0020,TCK-005,EMP-003,,Brouillon,2026-11-11 18:43:52,Transition démo
+EVT-0021,TCK-005,EMP-003,Brouillon,En attente d'approbation,2026-11-11 19:03:11,Transition démo
+EVT-0022,TCK-005,MAN-001,En attente d'approbation,Refusé,2026-11-11 21:54:36,Transition démo
+EVT-0023,TCK-006,EMP-002,,Brouillon,2026-11-20 13:16:16,Transition démo
+EVT-0024,TCK-006,EMP-002,Brouillon,En attente d'approbation,2026-11-20 15:23:15,Transition démo
+EVT-0025,TCK-006,MAN-001,En attente d'approbation,Approuvé,2026-11-20 17:17:55,Transition démo
+EVT-0026,TCK-006,MAN-001,Approuvé,Affecté,2026-11-20 18:10:09,Transition démo
+EVT-0027,TCK-006,TECH-003,Affecté,En cours,2026-11-20 20:31:24,Transition démo
+EVT-0028,TCK-006,TECH-003,En cours,Résolu,2026-11-22 06:47:30,Transition démo
+EVT-0029,TCK-007,EMP-006,,Brouillon,2026-11-07 07:50:19,Transition démo
+EVT-0030,TCK-007,EMP-006,Brouillon,En attente d'approbation,2026-11-07 09:08:34,Transition démo
+EVT-0031,TCK-007,MAN-001,En attente d'approbation,Approuvé,2026-11-08 09:33:37,Transition démo
+EVT-0032,TCK-007,MAN-001,Approuvé,Affecté,2026-11-08 14:22:33,Transition démo
+EVT-0033,TCK-007,TECH-004,Affecté,En cours,2026-11-09 02:14:50,Transition démo
+EVT-0034,TCK-007,TECH-004,En cours,Résolu,2026-11-10 06:05:10,Transition démo
+EVT-0035,TCK-007,MAN-001,Résolu,Clôturé,2026-11-12 03:07:11,Transition démo
+EVT-0036,TCK-008,EMP-005,,Brouillon,2026-11-20 17:40:03,Transition démo
+EVT-0037,TCK-009,EMP-008,,Brouillon,2026-11-18 20:13:29,Transition démo
+EVT-0038,TCK-009,EMP-008,Brouillon,En attente d'approbation,2026-11-19 01:04:06,Transition démo
+EVT-0039,TCK-009,MAN-001,En attente d'approbation,Approuvé,2026-11-19 23:11:11,Transition démo
+EVT-0040,TCK-009,MAN-001,Approuvé,Affecté,2026-11-20 00:01:11,Transition démo
+EVT-0041,TCK-009,TECH-002,Affecté,En cours,2026-11-20 15:52:55,Transition démo
+EVT-0042,TCK-010,EMP-008,,Brouillon,2026-11-21 05:59:04,Transition démo
+EVT-0043,TCK-010,EMP-008,Brouillon,En attente d'approbation,2026-11-21 08:52:04,Transition démo
+EVT-0044,TCK-010,MAN-001,En attente d'approbation,Approuvé,2026-11-21 15:11:20,Transition démo
+EVT-0045,TCK-010,MAN-001,Approuvé,Affecté,2026-11-21 16:27:35,Transition démo
+EVT-0046,TCK-011,EMP-004,,Brouillon,2026-10-19 11:32:11,Transition démo
+EVT-0047,TCK-011,EMP-004,Brouillon,En attente d'approbation,2026-10-19 15:31:07,Transition démo
+EVT-0048,TCK-011,MAN-001,En attente d'approbation,Refusé,2026-10-19 19:21:29,Transition démo
+EVT-0049,TCK-012,EMP-001,,Brouillon,2026-09-20 16:41:37,Transition démo
+EVT-0050,TCK-012,EMP-001,Brouillon,En attente d'approbation,2026-09-20 17:14:01,Transition démo
+EVT-0051,TCK-012,MAN-002,En attente d'approbation,Approuvé,2026-09-21 05:51:50,Transition démo
+EVT-0052,TCK-012,MAN-002,Approuvé,Affecté,2026-09-21 07:32:22,Transition démo
+EVT-0053,TCK-012,TECH-001,Affecté,En cours,2026-09-21 19:42:33,Transition démo
+EVT-0054,TCK-012,TECH-001,En cours,Résolu,2026-09-22 04:31:33,Transition démo
+EVT-0055,TCK-012,MAN-002,Résolu,Clôturé,2026-09-23 21:33:57,Transition démo
+EVT-0056,TCK-013,EMP-004,,Brouillon,2026-11-18 02:50:17,Transition démo
+EVT-0057,TCK-013,EMP-004,Brouillon,En attente d'approbation,2026-11-18 08:48:41,Transition démo
+EVT-0058,TCK-013,MAN-002,En attente d'approbation,Approuvé,2026-11-19 13:34:25,Transition démo
+EVT-0059,TCK-013,MAN-002,Approuvé,Affecté,2026-11-19 16:24:01,Transition démo
+EVT-0060,TCK-013,TECH-002,Affecté,En cours,2026-11-20 03:51:55,Transition démo
+EVT-0061,TCK-014,EMP-005,,Brouillon,2026-11-22 15:32:35,Transition démo
+EVT-0062,TCK-015,EMP-002,,Brouillon,2026-10-03 08:27:40,Transition démo
+EVT-0063,TCK-015,EMP-002,Brouillon,En attente d'approbation,2026-10-03 11:44:30,Transition démo
+EVT-0064,TCK-015,MAN-001,En attente d'approbation,Approuvé,2026-10-04 15:24:14,Transition démo
+EVT-0065,TCK-015,MAN-001,Approuvé,Affecté,2026-10-04 18:31:34,Transition démo
+EVT-0066,TCK-015,TECH-001,Affecté,En cours,2026-10-04 20:40:46,Transition démo
+EVT-0067,TCK-015,TECH-001,En cours,Résolu,2026-10-05 12:25:08,Transition démo
+EVT-0068,TCK-015,MAN-001,Résolu,Clôturé,2026-10-05 17:13:23,Transition démo
+EVT-0069,TCK-016,EMP-008,,Brouillon,2026-11-22 01:37:55,Transition démo
+EVT-0070,TCK-016,EMP-008,Brouillon,En attente d'approbation,2026-11-22 07:17:35,Transition démo
+EVT-0071,TCK-016,MAN-001,En attente d'approbation,Approuvé,2026-11-22 20:00:09,Transition démo
+EVT-0072,TCK-016,MAN-001,Approuvé,Affecté,2026-11-23 01:14:33,Transition démo
+EVT-0073,TCK-017,EMP-006,,Brouillon,2026-11-16 23:11:43,Transition démo
+EVT-0074,TCK-017,EMP-006,Brouillon,En attente d'approbation,2026-11-17 03:32:57,Transition démo
+EVT-0075,TCK-017,MAN-001,En attente d'approbation,Approuvé,2026-11-17 10:28:21,Transition démo
+EVT-0076,TCK-017,MAN-001,Approuvé,Affecté,2026-11-17 16:06:49,Transition démo
+EVT-0077,TCK-017,TECH-003,Affecté,En cours,2026-11-18 05:08:15,Transition démo
+EVT-0078,TCK-017,TECH-003,En cours,Résolu,2026-11-19 09:34:12,Transition démo
+EVT-0079,TCK-018,EMP-005,,Brouillon,2026-10-28 19:06:03,Transition démo
+EVT-0080,TCK-018,EMP-005,Brouillon,En attente d'approbation,2026-10-29 01:04:41,Transition démo
+EVT-0081,TCK-018,MAN-001,En attente d'approbation,Approuvé,2026-10-30 07:02:00,Transition démo
+EVT-0082,TCK-018,MAN-001,Approuvé,Affecté,2026-10-30 10:03:14,Transition démo
+EVT-0083,TCK-018,TECH-002,Affecté,En cours,2026-10-30 12:43:21,Transition démo
+EVT-0084,TCK-018,TECH-002,En cours,Résolu,2026-11-01 01:03:36,Transition démo
+EVT-0085,TCK-018,MAN-001,Résolu,Clôturé,2026-11-01 17:36:15,Transition démo
+EVT-0086,TCK-019,EMP-003,,Brouillon,2026-11-22 09:59:05,Transition démo
+EVT-0087,TCK-019,EMP-003,Brouillon,En attente d'approbation,2026-11-22 11:36:05,Transition démo
+EVT-0088,TCK-019,MAN-002,En attente d'approbation,Approuvé,2026-11-22 14:35:47,Transition démo
+EVT-0089,TCK-020,EMP-004,,Brouillon,2026-09-25 13:18:23,Transition démo
+EVT-0090,TCK-020,EMP-004,Brouillon,En attente d'approbation,2026-09-25 18:14:44,Transition démo
+EVT-0091,TCK-020,MAN-002,En attente d'approbation,Approuvé,2026-09-25 19:28:21,Transition démo
+EVT-0092,TCK-020,MAN-002,Approuvé,Affecté,2026-09-25 23:34:10,Transition démo
+EVT-0093,TCK-020,TECH-001,Affecté,En cours,2026-09-26 23:16:32,Transition démo
+EVT-0094,TCK-020,TECH-001,En cours,Résolu,2026-09-28 05:01:28,Transition démo
+EVT-0095,TCK-020,MAN-002,Résolu,Clôturé,2026-09-29 15:23:15,Transition démo
+EVT-0096,TCK-021,EMP-007,,Brouillon,2026-11-22 18:03:43,Transition démo
+EVT-0097,TCK-021,EMP-007,Brouillon,En attente d'approbation,2026-11-22 21:28:14,Transition démo
+EVT-0098,TCK-021,MAN-002,En attente d'approbation,Approuvé,2026-11-23 01:34:29,Transition démo
+EVT-0099,TCK-022,EMP-002,,Brouillon,2026-11-03 13:51:05,Transition démo
+EVT-0100,TCK-022,EMP-002,Brouillon,En attente d'approbation,2026-11-03 19:19:08,Transition démo
+EVT-0101,TCK-022,MAN-001,En attente d'approbation,Approuvé,2026-11-04 03:36:05,Transition démo
+EVT-0102,TCK-022,MAN-001,Approuvé,Affecté,2026-11-04 06:52:52,Transition démo
+EVT-0103,TCK-022,TECH-001,Affecté,En cours,2026-11-05 03:29:53,Transition démo
+EVT-0104,TCK-022,TECH-001,En cours,Résolu,2026-11-06 12:48:38,Transition démo
+EVT-0105,TCK-022,MAN-001,Résolu,Clôturé,2026-11-07 06:34:59,Transition démo
+EVT-0106,TCK-023,EMP-002,,Brouillon,2026-11-14 18:52:35,Transition démo
+EVT-0107,TCK-023,EMP-002,Brouillon,En attente d'approbation,2026-11-14 23:10:10,Transition démo
+EVT-0108,TCK-023,MAN-001,En attente d'approbation,Approuvé,2026-11-15 12:58:57,Transition démo
+EVT-0109,TCK-023,MAN-001,Approuvé,Affecté,2026-11-15 14:22:17,Transition démo
+EVT-0110,TCK-023,TECH-001,Affecté,En cours,2026-11-16 13:54:24,Transition démo
+EVT-0111,TCK-023,TECH-001,En cours,Résolu,2026-11-16 21:03:19,Transition démo
+EVT-0112,TCK-023,MAN-001,Résolu,Clôturé,2026-11-17 14:23:56,Transition démo
+EVT-0113,TCK-024,EMP-005,,Brouillon,2026-09-21 13:14:06,Transition démo
+EVT-0114,TCK-024,EMP-005,Brouillon,En attente d'approbation,2026-09-21 15:13:22,Transition démo
+EVT-0115,TCK-024,MAN-001,En attente d'approbation,Approuvé,2026-09-21 19:55:08,Transition démo
+EVT-0116,TCK-024,MAN-001,Approuvé,Affecté,2026-09-21 21:14:00,Transition démo
+EVT-0117,TCK-024,TECH-003,Affecté,En cours,2026-09-22 11:37:52,Transition démo
+EVT-0118,TCK-024,TECH-003,En cours,Résolu,2026-09-24 03:51:25,Transition démo
+EVT-0119,TCK-024,MAN-001,Résolu,Clôturé,2026-09-25 06:57:15,Transition démo
+EVT-0120,TCK-025,EMP-006,,Brouillon,2026-11-21 01:39:10,Transition démo
+EVT-0121,TCK-025,EMP-006,Brouillon,En attente d'approbation,2026-11-21 05:27:09,Transition démo
+EVT-0122,TCK-025,MAN-001,En attente d'approbation,Approuvé,2026-11-21 18:14:15,Transition démo
+EVT-0123,TCK-025,MAN-001,Approuvé,Affecté,2026-11-21 23:36:01,Transition démo
+EVT-0124,TCK-025,TECH-002,Affecté,En cours,2026-11-22 18:32:34,Transition démo
+EVT-0125,TCK-026,EMP-005,,Brouillon,2026-09-16 11:19:48,Transition démo
+EVT-0126,TCK-026,EMP-005,Brouillon,En attente d'approbation,2026-09-16 16:55:43,Transition démo
+EVT-0127,TCK-026,MAN-001,En attente d'approbation,Approuvé,2026-09-17 03:33:43,Transition démo
+EVT-0128,TCK-026,MAN-001,Approuvé,Affecté,2026-09-17 08:06:47,Transition démo
+EVT-0129,TCK-026,TECH-003,Affecté,En cours,2026-09-17 09:41:00,Transition démo
+EVT-0130,TCK-026,TECH-003,En cours,Résolu,2026-09-19 04:06:35,Transition démo
+EVT-0131,TCK-026,MAN-001,Résolu,Clôturé,2026-09-20 19:24:19,Transition démo
+EVT-0132,TCK-027,EMP-006,,Brouillon,2026-11-21 23:34:52,Transition démo
+EVT-0133,TCK-027,EMP-006,Brouillon,En attente d'approbation,2026-11-22 02:00:00,Transition démo
+EVT-0134,TCK-028,EMP-006,,Brouillon,2026-10-18 02:26:57,Transition démo
+EVT-0135,TCK-028,EMP-006,Brouillon,En attente d'approbation,2026-10-18 03:56:31,Transition démo
+EVT-0136,TCK-028,MAN-001,En attente d'approbation,Approuvé,2026-10-19 06:12:38,Transition démo
+EVT-0137,TCK-028,MAN-001,Approuvé,Affecté,2026-10-19 11:13:24,Transition démo
+EVT-0138,TCK-028,TECH-004,Affecté,En cours,2026-10-19 20:15:56,Transition démo
+EVT-0139,TCK-028,TECH-004,En cours,Résolu,2026-10-21 16:25:58,Transition démo
+EVT-0140,TCK-028,MAN-001,Résolu,Clôturé,2026-10-22 03:36:47,Transition démo
+EVT-0141,TCK-029,EMP-008,,Brouillon,2026-11-19 10:09:41,Transition démo
+EVT-0142,TCK-029,EMP-008,Brouillon,En attente d'approbation,2026-11-19 12:40:46,Transition démo
+EVT-0143,TCK-029,MAN-002,En attente d'approbation,Approuvé,2026-11-20 08:16:57,Transition démo
+EVT-0144,TCK-029,MAN-002,Approuvé,Affecté,2026-11-20 10:19:03,Transition démo
+EVT-0145,TCK-030,EMP-002,,Brouillon,2026-11-13 19:37:03,Transition démo
+EVT-0146,TCK-030,EMP-002,Brouillon,En attente d'approbation,2026-11-13 22:20:16,Transition démo
+EVT-0147,TCK-030,MAN-002,En attente d'approbation,Approuvé,2026-11-14 02:28:53,Transition démo
+EVT-0148,TCK-030,MAN-002,Approuvé,Affecté,2026-11-14 04:26:30,Transition démo
+EVT-0149,TCK-030,TECH-004,Affecté,En cours,2026-11-15 03:34:48,Transition démo
+EVT-0150,TCK-030,TECH-004,En cours,Résolu,2026-11-15 12:58:21,Transition démo
+EVT-0151,TCK-031,EMP-008,,Brouillon,2026-11-20 02:38:05,Transition démo
+EVT-0152,TCK-031,EMP-008,Brouillon,En attente d'approbation,2026-11-20 02:50:41,Transition démo
+EVT-0153,TCK-031,MAN-001,En attente d'approbation,Approuvé,2026-11-21 00:23:58,Transition démo
+EVT-0154,TCK-031,MAN-001,Approuvé,Affecté,2026-11-21 02:18:01,Transition démo
+EVT-0155,TCK-031,TECH-003,Affecté,En cours,2026-11-21 16:33:43,Transition démo
+EVT-0156,TCK-032,EMP-003,,Brouillon,2026-09-17 09:44:41,Transition démo
+EVT-0157,TCK-032,EMP-003,Brouillon,En attente d'approbation,2026-09-17 12:53:10,Transition démo
+EVT-0158,TCK-032,MAN-002,En attente d'approbation,Approuvé,2026-09-18 15:59:15,Transition démo
+EVT-0159,TCK-032,MAN-002,Approuvé,Affecté,2026-09-18 17:10:23,Transition démo
+EVT-0160,TCK-032,TECH-003,Affecté,En cours,2026-09-19 09:25:51,Transition démo
+EVT-0161,TCK-032,TECH-003,En cours,Résolu,2026-09-20 15:43:09,Transition démo
+EVT-0162,TCK-032,MAN-002,Résolu,Clôturé,2026-09-22 12:04:29,Transition démo
+EVT-0163,TCK-033,EMP-003,,Brouillon,2026-11-22 21:57:45,Transition démo
+EVT-0164,TCK-034,EMP-008,,Brouillon,2026-11-19 00:59:52,Transition démo
+EVT-0165,TCK-034,EMP-008,Brouillon,En attente d'approbation,2026-11-19 04:46:04,Transition démo
+EVT-0166,TCK-034,MAN-002,En attente d'approbation,Approuvé,2026-11-20 07:56:57,Transition démo
+EVT-0167,TCK-034,MAN-002,Approuvé,Affecté,2026-11-20 12:10:28,Transition démo
+EVT-0168,TCK-035,EMP-003,,Brouillon,2026-11-17 07:18:12,Transition démo
+EVT-0169,TCK-035,EMP-003,Brouillon,En attente d'approbation,2026-11-17 10:04:04,Transition démo
+EVT-0170,TCK-035,MAN-001,En attente d'approbation,Approuvé,2026-11-18 00:33:09,Transition démo
+EVT-0171,TCK-035,MAN-001,Approuvé,Affecté,2026-11-18 04:39:12,Transition démo
+EVT-0172,TCK-035,TECH-004,Affecté,En cours,2026-11-18 18:59:35,Transition démo
+EVT-0173,TCK-035,TECH-004,En cours,Résolu,2026-11-19 16:11:52,Transition démo
+EVT-0174,TCK-035,MAN-001,Résolu,Clôturé,2026-11-20 07:23:45,Transition démo
+EVT-0175,TCK-036,EMP-001,,Brouillon,2026-11-14 13:00:50,Transition démo
+EVT-0176,TCK-036,EMP-001,Brouillon,En attente d'approbation,2026-11-14 13:45:20,Transition démo
+EVT-0177,TCK-036,MAN-001,En attente d'approbation,Approuvé,2026-11-15 08:42:51,Transition démo
+EVT-0178,TCK-036,MAN-001,Approuvé,Affecté,2026-11-15 12:51:55,Transition démo
+EVT-0179,TCK-036,TECH-003,Affecté,En cours,2026-11-15 20:23:32,Transition démo
+EVT-0180,TCK-036,TECH-003,En cours,Résolu,2026-11-17 04:21:30,Transition démo
+EVT-0181,TCK-037,EMP-001,,Brouillon,2026-11-15 16:44:41,Transition démo
+EVT-0182,TCK-037,EMP-001,Brouillon,En attente d'approbation,2026-11-15 20:35:51,Transition démo
+EVT-0183,TCK-037,MAN-001,En attente d'approbation,Approuvé,2026-11-16 09:36:58,Transition démo
+EVT-0184,TCK-037,MAN-001,Approuvé,Affecté,2026-11-16 10:31:00,Transition démo
+EVT-0185,TCK-037,TECH-004,Affecté,En cours,2026-11-17 07:03:39,Transition démo
+EVT-0186,TCK-037,TECH-004,En cours,Résolu,2026-11-18 06:23:32,Transition démo
+EVT-0187,TCK-037,MAN-001,Résolu,Clôturé,2026-11-18 19:39:18,Transition démo
+EVT-0188,TCK-038,EMP-008,,Brouillon,2026-11-16 10:45:26,Transition démo
+EVT-0189,TCK-038,EMP-008,Brouillon,En attente d'approbation,2026-11-16 13:25:23,Transition démo
+EVT-0190,TCK-038,MAN-001,En attente d'approbation,Approuvé,2026-11-16 17:30:51,Transition démo
+EVT-0191,TCK-038,MAN-001,Approuvé,Affecté,2026-11-16 22:14:58,Transition démo
+EVT-0192,TCK-038,TECH-004,Affecté,En cours,2026-11-17 16:31:17,Transition démo
+EVT-0193,TCK-038,TECH-004,En cours,Résolu,2026-11-17 17:46:56,Transition démo
+EVT-0194,TCK-039,EMP-004,,Brouillon,2026-11-22 21:52:46,Transition démo
+EVT-0195,TCK-039,EMP-004,Brouillon,En attente d'approbation,2026-11-23 03:00:00,Transition démo
+EVT-0196,TCK-040,EMP-004,,Brouillon,2026-09-26 04:19:37,Transition démo
+EVT-0197,TCK-040,EMP-004,Brouillon,En attente d'approbation,2026-09-26 08:04:50,Transition démo
+EVT-0198,TCK-040,MAN-002,En attente d'approbation,Approuvé,2026-09-27 10:55:55,Transition démo
+EVT-0199,TCK-040,MAN-002,Approuvé,Affecté,2026-09-27 16:39:25,Transition démo
+EVT-0200,TCK-040,TECH-004,Affecté,En cours,2026-09-28 07:21:09,Transition démo
+EVT-0201,TCK-040,TECH-004,En cours,Résolu,2026-09-30 06:47:00,Transition démo
+EVT-0202,TCK-040,MAN-002,Résolu,Clôturé,2026-10-01 15:29:31,Transition démo
+EVT-0203,TCK-041,EMP-005,,Brouillon,2026-11-16 21:56:48,Transition démo
+EVT-0204,TCK-041,EMP-005,Brouillon,En attente d'approbation,2026-11-17 01:10:13,Transition démo
+EVT-0205,TCK-041,MAN-001,En attente d'approbation,Approuvé,2026-11-18 00:22:44,Transition démo
+EVT-0206,TCK-041,MAN-001,Approuvé,Affecté,2026-11-18 04:23:10,Transition démo
+EVT-0207,TCK-041,TECH-003,Affecté,En cours,2026-11-18 11:04:21,Transition démo
+EVT-0208,TCK-041,TECH-003,En cours,Résolu,2026-11-19 00:15:16,Transition démo
+EVT-0209,TCK-042,EMP-006,,Brouillon,2026-11-11 18:01:21,Transition démo
+EVT-0210,TCK-042,EMP-006,Brouillon,En attente d'approbation,2026-11-11 23:24:08,Transition démo
+EVT-0211,TCK-042,MAN-001,En attente d'approbation,Refusé,2026-11-12 10:08:30,Transition démo
+EVT-0212,TCK-043,EMP-004,,Brouillon,2026-11-02 03:11:35,Transition démo
+EVT-0213,TCK-043,EMP-004,Brouillon,En attente d'approbation,2026-11-02 05:48:17,Transition démo
+EVT-0214,TCK-043,MAN-001,En attente d'approbation,Approuvé,2026-11-02 22:32:25,Transition démo
+EVT-0215,TCK-043,MAN-001,Approuvé,Affecté,2026-11-03 01:16:56,Transition démo
+EVT-0216,TCK-043,TECH-004,Affecté,En cours,2026-11-03 03:45:34,Transition démo
+EVT-0217,TCK-043,TECH-004,En cours,Résolu,2026-11-04 13:57:40,Transition démo
+EVT-0218,TCK-043,MAN-001,Résolu,Clôturé,2026-11-05 23:52:58,Transition démo
+EVT-0219,TCK-044,EMP-001,,Brouillon,2026-11-21 10:18:46,Transition démo
+EVT-0220,TCK-044,EMP-001,Brouillon,En attente d'approbation,2026-11-21 16:00:00,Transition démo
+EVT-0221,TCK-045,EMP-008,,Brouillon,2026-11-20 04:41:31,Transition démo
+EVT-0222,TCK-045,EMP-008,Brouillon,En attente d'approbation,2026-11-20 10:00:00,Transition démo
+EVT-0223,TCK-046,EMP-007,,Brouillon,2026-11-21 21:08:03,Transition démo
+EVT-0224,TCK-047,EMP-004,,Brouillon,2026-11-22 20:04:04,Transition démo
+EVT-0225,TCK-047,EMP-004,Brouillon,En attente d'approbation,2026-11-22 22:00:00,Transition démo
+EVT-0226,TCK-048,EMP-001,,Brouillon,2026-09-21 01:38:00,Transition démo
+EVT-0227,TCK-048,EMP-001,Brouillon,En attente d'approbation,2026-09-21 04:39:54,Transition démo
+EVT-0228,TCK-048,MAN-002,En attente d'approbation,Approuvé,2026-09-22 07:42:05,Transition démo
+EVT-0229,TCK-048,MAN-002,Approuvé,Affecté,2026-09-22 12:36:03,Transition démo
+EVT-0230,TCK-048,TECH-004,Affecté,En cours,2026-09-23 06:29:51,Transition démo
+EVT-0231,TCK-048,TECH-004,En cours,Résolu,2026-09-24 08:47:37,Transition démo
+EVT-0232,TCK-048,MAN-002,Résolu,Clôturé,2026-09-26 01:14:14,Transition démo

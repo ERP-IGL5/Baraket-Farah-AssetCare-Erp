@@ -1,0 +1,34 @@
+name: Tâche AssetCare
+description: Créer une tâche traçable du projet ERP
+labels: []
+body:
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif
+      description: Quel résultat concret doit-on obtenir ?
+      placeholder: Décrire la fonctionnalité ou le document attendu
+    validations:
+      required: true
+  - type: textarea
+    id: travail
+    attributes:
+      label: Travail à réaliser
+      placeholder: Étapes et dépendances
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      placeholder: Comment prouver que la tâche est terminée ?
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Date limite à planifier
+      description: Au format AAAA-MM-JJ si une date est connue
+      placeholder: À définir
+    validations:
+      required: false

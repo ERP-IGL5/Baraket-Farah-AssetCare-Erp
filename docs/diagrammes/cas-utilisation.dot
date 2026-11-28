@@ -1,0 +1,30 @@
+digraph G {
+ rankdir=LR; bgcolor="white"; splines=true; nodesep=.3; ranksep=.9;
+ node [fontname="DejaVu Sans", fontsize=11]; edge [color="#5C6C83",arrowhead=none,fontname="DejaVu Sans",fontsize=9];
+ employe [shape=box, style="rounded,filled",fillcolor="#DCECF9",label="Employé"];
+ responsable [shape=box,style="rounded,filled",fillcolor="#FDF0C8",label="Responsable IT"];
+ technicien [shape=box,style="rounded,filled",fillcolor="#DDF3E0",label="Technicien"];
+ auto [shape=box,style="rounded,filled",fillcolor="#E5E9EF",label="Power Automate\n(système)"];
+ subgraph cluster_system {label="AssetCare"; color="#C6CFDB"; style=rounded;
+  e1 [shape=ellipse,label="Consulter ses équipements"];
+  e2 [shape=ellipse,label="Gérer ses brouillons"];
+  e3 [shape=ellipse,label="Soumettre et suivre un ticket"];
+  e4 [shape=ellipse,label="Choisir un équipement"];
+  r1 [shape=ellipse,label="Traiter une demande"];
+  r1b [shape=ellipse,label="Refuser avec motif"];
+  r2 [shape=ellipse,label="Affecter un technicien"];
+  r3 [shape=ellipse,label="Clôturer un ticket"];
+  r4 [shape=ellipse,label="Gérer les équipements"];
+  r5 [shape=ellipse,label="Consulter le rapport"];
+  t1 [shape=ellipse,label="Consulter ses tickets affectés"];
+  t2 [shape=ellipse,label="Documenter l'intervention"];
+  s1 [shape=ellipse,label="Notifier"];
+  s2 [shape=ellipse,label="Relancer"];
+ }
+ employe->e1; employe->e2; employe->e3;
+ responsable->r1; responsable->r2; responsable->r3; responsable->r4; responsable->r5;
+ technicien->t1; technicien->t2;
+ auto->s1; auto->s2;
+ e3->e4 [style=dashed,arrowhead=open,label="«include»"];
+ r1b->r1 [style=dashed,arrowhead=open,label="«extend»"];
+}
