@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Projet ERP individuel — IGL5, Faculté des Sciences de Tunis
+  Projet ERP — IGL5, Faculté des Sciences de Tunis
 </p>
 
 ---
