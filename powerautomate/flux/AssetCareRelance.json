@@ -1,0 +1,356 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_e489a"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_gmail": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedgmail_73be3"
+        },
+        "api": {
+          "name": "shared_gmail"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "W. Central Africa Standard Time",
+            "startTime": "2026-11-29T07:00:00Z",
+            "schedule": {
+              "hours": [
+                "8"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "19b310b3-b68a-4403-b987-5f2e850dd5e1"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Initialiser_la_variable": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4e9dd5df-d655-432e-bbaa-9f2aa22d0f80"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varNbRelances",
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "Initialiser_la_variable_2": {
+          "runAfter": {
+            "Initialiser_la_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bc90b71a-ce8f-4e3b-b8ba-95fa1aab26d6"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varResponsables",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Principal": {
+          "actions": {
+            "LireResponsables": {
+              "metadata": {
+                "operationMetadataId": "451a8c7b-9a1c-4335-afb6-1efedde5a017"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "organization": "https://org66834f3d.crm4.dynamics.com",
+                  "entityName": "crcf0_userses",
+                  "$filter": "crcf0_employeerole eq 'RESPONSABLE_IT' "
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecordsWithOrganization",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            },
+            "Appliquer_à_chacun": {
+              "foreach": "@outputs('LireResponsables')?['body/value']",
+              "actions": {
+                "Ajouter_à_la_variable_de_chaîne": {
+                  "metadata": {
+                    "operationMetadataId": "f8935702-45f4-49a8-95f4-bd6abc462802"
+                  },
+                  "type": "AppendToStringVariable",
+                  "inputs": {
+                    "name": "varResponsables",
+                    "value": "@{items('Appliquer_à_chacun')?['crcf0_employeeemail']} ;"
+                  }
+                }
+              },
+              "runAfter": {
+                "LireResponsables": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1bac1ce7-1aea-43f8-adbb-1bfab1c1c093"
+              },
+              "type": "Foreach"
+            },
+            "LireUrgents": {
+              "runAfter": {
+                "Appliquer_à_chacun": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "fde021ad-37f2-4885-a231-da652fc6b660"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "organization": "https://org66834f3d.crm4.dynamics.com",
+                  "entityName": "crcf0_tickets",
+                  "$filter": "crcf0_statut eq 'En attente d''approbation' and crcf0_priorite  eq 'Haute' and crcf0_datedesoumission lt 'addHours(utcNow(), -24)'"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecordsWithOrganization",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            },
+            "Appliquer_à_chacun_2": {
+              "foreach": "@outputs('LireUrgents')?['body/value']",
+              "actions": {
+                "LireRelances": {
+                  "metadata": {
+                    "operationMetadataId": "3cb3eb4f-cae3-4959-9111-7b81f6742639"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "organization": "https://org66834f3d.crm4.dynamics.com",
+                      "entityName": "crcf0_journals",
+                      "$filter": "@concat('crcf0_ticketid eq ''', items('Appliquer_à_chacun_2')?['crcf0_identifiantduticket'], ''' and crcf0_eventtype eq ''Relance'' and createdon gt ''', formatDateTime(addHours(utcNow(), -24), 'yyyy-MM-ddTHH:mm:ssZ'), '''')",
+                      "$top": 1
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "ListRecordsWithOrganization",
+                      "connectionName": "shared_commondataserviceforapps"
+                    }
+                  }
+                },
+                "PasDeRelance": {
+                  "actions": {
+                    "Ajouter_une_nouvelle_ligne": {
+                      "runAfter": {
+                        "Envoyer_un_courrier_(V2)": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "4f0f2aac-1f19-4eea-9060-0691cf2418bc"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "crcf0_journals",
+                          "item/crcf0_eventtype": "Relance",
+                          "item/crcf0_message": "Relance envoyée aux responsables",
+                          "item/crcf0_ticketid": "@items('Appliquer_à_chacun_2')?['crcf0_identifiantduticket']"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "CreateRecord",
+                          "connectionName": "shared_commondataserviceforapps"
+                        }
+                      }
+                    },
+                    "Incrémenter_une_variable": {
+                      "runAfter": {
+                        "Ajouter_une_nouvelle_ligne": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "bb0a6d16-c20f-4ee5-a598-443d59128637"
+                      },
+                      "type": "IncrementVariable",
+                      "inputs": {
+                        "name": "varNbRelances",
+                        "value": 1
+                      }
+                    },
+                    "Envoyer_un_courrier_(V2)": {
+                      "metadata": {
+                        "operationMetadataId": "4ba584ba-db7e-415d-ab03-f386f13fef13"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "emailMessage/To": "@variables('varResponsables')",
+                          "emailMessage/Subject": "AssetCare | Relance : ticket @{items('Appliquer_à_chacun_2')?['crcf0_identifiantduticket']} en attente depuis plus de 24 h",
+                          "emailMessage/Body": "<table cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F7F4FB;padding:24px 0;font-family:'Segoe UI',Arial,sans-serif;\">\n<tbody><tr><td>\n<table cellpadding=\"0\" cellspacing=\"0\" style=\"background:#FFFFFF;border:1px solid #E2DBEE;border-radius:12px;\">\n<tbody><tr><td style=\"padding:20px 28px;border-bottom:3px solid #E3B53A;\">\n<table cellpadding=\"0\" cellspacing=\"0\"><tbody><tr>\n<td><img src=\"https://mjr.co.nz/wp-content/uploads/2026/04/General-Plumbing-Maintenance.webp\" width=\"40\" height=\"40\" alt=\"\" style=\"display:block;border:0;\"></td>\n<td style=\"padding-left:12px;font-size:22px;font-weight:700;color:#3B1F6B;\">AssetCare</td>\n</tr></tbody></table>\n</td></tr>\n<tr><td style=\"padding:28px;color:#16202F;font-size:15px;line-height:1.6;\">\n<p style=\"margin:0 0 16px;\">Bonjour ,</p>\n<p style=\"margin:0 0 20px;\">Ce ticket de <b>@{items('Appliquer_à_chacun_2')?['crcf0_identifiantduticket']}</b>de priorité Haute attend votre approbation depuis plus de 24 h.</p>\n<p style=\"margin:0;color:#5B6778;font-size:13px;\">Ouvrez l'application AssetCare pour voir le détail du ticket.</p>\n</td></tr>\n<tr><td style=\"padding:16px 28px;background:#3B1F6B;border-radius:0 0 12px 12px;color:#EDE5FA;font-size:12px;\">\nAssetCare, gestion des tickets de maintenance des équipements. Message automatique, merci de ne pas répondre.\n</td></tr>\n</tbody></table>\n</td></tr>\n</tbody></table>"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_gmail",
+                          "operationId": "SendEmailV2",
+                          "connectionName": "shared_gmail"
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "LireRelances": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@length(body('LireRelances')?['value'])",
+                          "@0"
+                        ]
+                      }
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "4751b005-b756-48a4-a857-508b5c69f0a8"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "LireUrgents": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0daf28d2-dcad-41db-841a-2e3f757515bf"
+              },
+              "type": "Foreach"
+            },
+            "Condition": {
+              "actions": {
+                "Envoyer_un_courrier_(V2)_2": {
+                  "metadata": {
+                    "operationMetadataId": "75b165da-ca6d-414f-98bf-86752d642d4d"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "emailMessage/To": "@variables('varResponsables')",
+                      "emailMessage/Subject": "AssetCare | Résumé des relances",
+                      "emailMessage/Body": "<p>Relances envoyées ce matin : @{variables('varNbRelances')}</p>"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_gmail",
+                      "operationId": "SendEmailV2",
+                      "connectionName": "shared_gmail"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Appliquer_à_chacun_2": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": {
+                "greater": [
+                  "@variables('varNbRelances')",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9fbed012-cb38-416a-8670-3c19560b9d35"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Initialiser_la_variable_2": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9205ff30-8e64-421c-a997-0f940edcf978"
+          },
+          "type": "Scope"
+        },
+        "Envoyer_un_courrier_(V2)_3": {
+          "runAfter": {
+            "Principal": [
+              "Failed",
+              "Skipped"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6d13febe-5675-420a-b3c3-05468116341a"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "emailMessage/To": "farah.baraket@etudiant-fst.utm.tn",
+              "emailMessage/Subject": "AssetCare | Le flux de relance a échoué",
+              "emailMessage/Body": "<p><span style=\"font-size: 14px\"><strong>Voir l'historique d'exécution de AssetCareRelance.</strong></span></p>"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_gmail",
+              "operationId": "SendEmailV2",
+              "connectionName": "shared_gmail"
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

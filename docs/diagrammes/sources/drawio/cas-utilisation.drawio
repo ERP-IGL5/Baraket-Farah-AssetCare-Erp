@@ -1,0 +1,94 @@
+<mxfile host="Electron">
+  <diagram id="cas-utilisation" name="Cas d&#39;utilisation">
+    <mxGraphModel dx="1184" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=none;" value="AssetCare" vertex="1">
+          <mxGeometry height="780" width="520" x="220" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="E" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Employé" vertex="1">
+          <mxGeometry height="60" width="30" x="60" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="R" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Responsable IT" vertex="1">
+          <mxGeometry height="60" width="30" x="60" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="T" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Technicien" vertex="1">
+          <mxGeometry height="60" width="30" x="60" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="U1" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter ses équipements" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="U2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Gérer ses brouillons" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="U3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Soumettre et suivre un ticket" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="U3a" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Choisir un équipement" vertex="1">
+          <mxGeometry height="50" width="200" x="510" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="U4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Traiter une demande" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="U4a" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Refuser avec motif" vertex="1">
+          <mxGeometry height="50" width="200" x="520" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="U5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Affecter un technicien" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="U6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Clôturer un ticket" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="U7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Gérer les équipements" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="U8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter le rapport" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="U9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consulter ses tickets affectés" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="U10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Documenter l&#39;intervention" vertex="1">
+          <mxGeometry height="50" width="200" x="260" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="E" style="endArrow=open;endFill=0;html=1;" target="U1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="E" style="endArrow=open;endFill=0;html=1;" target="U2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="E" style="endArrow=open;endFill=0;html=1;" target="U3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="R" style="endArrow=open;endFill=0;html=1;" target="U4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" edge="1" parent="1" source="R" style="endArrow=open;endFill=0;html=1;" target="U5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" edge="1" parent="1" source="R" style="endArrow=open;endFill=0;html=1;" target="U6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" edge="1" parent="1" source="R" style="endArrow=open;endFill=0;html=1;" target="U7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" edge="1" parent="1" source="R" style="endArrow=open;endFill=0;html=1;" target="U8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" edge="1" parent="1" source="T" style="endArrow=open;endFill=0;html=1;" target="U9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" edge="1" parent="1" source="T" style="endArrow=open;endFill=0;html=1;" target="U10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc1" edge="1" parent="1" source="U3" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=11;" target="U3a" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext1" edge="1" parent="1" source="U4a" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=11;" target="U4" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

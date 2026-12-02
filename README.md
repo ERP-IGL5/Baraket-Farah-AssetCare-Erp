@@ -21,6 +21,17 @@ Dans une entreprise, une panne d'ordinateur, d'imprimante ou de serveur se signa
 
 **AssetCare** remplace ces échanges par un circuit unique : l'employé déclare la panne, le responsable IT la valide et l'affecte, le technicien la répare et documente son intervention. Chaque étape est tracée, notifiée et relancée si elle traîne.
 
+## Aperçu
+
+<p align="center">
+  <img src="powerapps/captures/app-canevas/employe-1-accueil.png" width="49%" alt="Accueil employé">
+  <img src="powerapps/captures/app-canevas/employe-3-nouveau-ticket.png" width="49%" alt="Nouveau ticket">
+  <img src="powerapps/captures/app-canevas/responsable-it-4-a-valider-et-affecter.png" width="49%" alt="À valider et affecter">
+  <img src="powerapps/captures/app-canevas/technicien-1-mes-interventions.png" width="49%" alt="Mes interventions">
+</p>
+
+Toutes les captures : [application](powerapps/README.md#captures) · [flux et e-mails](powerautomate/README.md#preuves).
+
 ## Fonctionnalités
 
 ### 👤 Employé
@@ -125,17 +136,31 @@ Installation détaillée et méthode manuelle : [`powerapps/README.md`](powerapp
 
 ```
 assetcare-projet-erp/
-├── solution/        Solution Power Platform exportée (application, flux, tables)
-├── powerapps/       Application (.msapp), code des écrans (.pa.yaml), données de démo
-├── powerautomate/   Description des trois flux, modèle d'e-mail, captures
-├── nav/             Objets et configuration Dynamics NAV
-├── powerbi/         Données fictives, mesures DAX, tableau de bord
-├── docs/            Cahier des charges, modélisation, décisions, réalisation
-├── tests/           Plan de tests, résultats, jeu de données documenté
-├── scripts/         Générateur et vérificateur du jeu de données
-├── rapport/         Rapport final
-└── presentation/    Support et vidéo de soutenance
+├── solution/            Solution Power Platform exportée (.zip) — version de référence
+├── powerapps/
+│   ├── ecrans/          Code des six écrans (.pa.yaml)
+│   ├── modeles-word/    Modèle Word de la fiche d'intervention
+│   ├── captures/        app-canevas/ (par rôle) et app-gestion/ (formulaires, Word)
+│   └── assetcare_donnees_demo.xlsx
+├── powerautomate/
+│   ├── flux/            Définitions JSON des trois flux
+│   ├── email/           Modèle HTML et aperçus des e-mails reçus
+│   └── captures/        Concepteur des flux
+├── powerbi/             Tableau de bord (.pbix), données fictives, mesures DAX
+├── nav/                 Objets Dynamics NAV (prévu)
+├── docs/
+│   ├── 01…13-*.md       Cahier des charges, modélisation, décisions, réalisation
+│   ├── diagrammes/      Images UML + sources/ (PlantUML, draw.io, Graphviz, Excalidraw)
+│   ├── captures/        Kanban GitHub, rôles de sécurité
+│   ├── assets/          Logos
+│   └── exemples/        CSV d'exemple
+├── tests/               Plan de tests, jeu de données documenté
+├── scripts/             Générateur et vérificateur du jeu de données
+├── rapport/             Rapport final et cahier des charges (PDF)
+└── presentation/        Support de soutenance
 ```
+
+Chaque dossier a son propre `README.md`.
 
 ## Documentation
 

@@ -1,0 +1,370 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_e489a"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_gmail": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedgmail_73be3"
+        },
+        "api": {
+          "name": "shared_gmail"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "8b3f7d86-0561-488e-bc15-7cd40f09f9c2"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "TicketID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Tapez votre entrée",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "Evenement",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Tapez votre entrée",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Initialiser_la_variable": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a8853b4d-a9b2-4bdc-a290-f81947360718"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varFiltre",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "LireTicket": {
+          "runAfter": {
+            "Initialiser_la_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "da3e94e5-14c2-481f-92d4-f890cbe0027a"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "organization": "https://org66834f3d.crm4.dynamics.com",
+              "entityName": "crcf0_tickets",
+              "$filter": "crcf0_identifiantduticket eq '@{triggerBody()?['text']}'",
+              "$top": 1
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecordsWithOrganization",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        },
+        "Commutateur": {
+          "runAfter": {
+            "LireTicket": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "Casse": {
+              "case": "Refusé",
+              "actions": {
+                "Appliquer_à_chacun": {
+                  "foreach": "@outputs('LireTicket')?['body/value']",
+                  "actions": {
+                    "Définir_une_variable": {
+                      "metadata": {
+                        "operationMetadataId": "0274553e-00c5-4210-a864-2750b317113f"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varFiltre",
+                        "value": "crcf0_employeeid1 eq '@{items('Appliquer_à_chacun')?['crcf0_identifiantdudemandeur']}'"
+                      }
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "7d1359f5-5d7b-4cfb-ba68-59cc2b2b5f33"
+                  },
+                  "type": "Foreach"
+                }
+              }
+            },
+            "Casse_2": {
+              "case": "Clôturé",
+              "actions": {
+                "Appliquer_à_chacun_2": {
+                  "foreach": "@outputs('LireTicket')?['body/value']",
+                  "actions": {
+                    "Définir_une_variable_2": {
+                      "metadata": {
+                        "operationMetadataId": "d572879d-9183-410a-91a3-f493dc974033"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varFiltre",
+                        "value": "crcf0_employeeid1 eq ' @{items('Appliquer_à_chacun_2')?['crcf0_identifiantdudemandeur']}'"
+                      }
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "9b6dfd00-a50f-43e4-9e57-d93a967b6b88"
+                  },
+                  "type": "Foreach"
+                }
+              }
+            },
+            "Casse_3": {
+              "case": "Affecté",
+              "actions": {
+                "Appliquer_à_chacun_3": {
+                  "foreach": "@outputs('LireTicket')?['body/value']",
+                  "actions": {
+                    "Définir_une_variable_3": {
+                      "metadata": {
+                        "operationMetadataId": "b4cc80ef-aaad-467f-a89b-ba3ae3002170"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varFiltre",
+                        "value": "crcf0_employeeid1 eq '@{items('Appliquer_à_chacun_3')?['crcf0_identifiantdutechnicienassigne']}'"
+                      }
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "1930e970-b517-4eb9-b04e-65b6dbeab087"
+                  },
+                  "type": "Foreach"
+                }
+              }
+            },
+            "Casse_4": {
+              "case": "Résolu",
+              "actions": {
+                "For_each": {
+                  "foreach": "@outputs('LireTicket')?['body/value']",
+                  "actions": {
+                    "Définir_une_variable_4": {
+                      "metadata": {
+                        "operationMetadataId": "aa0ea891-39aa-4e71-be30-226810d1e4c0"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varFiltre",
+                        "value": "crcf0_employeerole eq 'RESPONSABLE_IT' or crcf0_employeeid1 eq '@{items('For_each')?['crcf0_identifiantdudemandeur']}'"
+                      }
+                    }
+                  },
+                  "type": "Foreach"
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {}
+          },
+          "expression": "@triggerBody()['text_1']",
+          "metadata": {
+            "operationMetadataId": "f120d634-7200-496c-9a25-8d9759e89001"
+          },
+          "type": "Switch"
+        },
+        "LireDestinataires": {
+          "runAfter": {
+            "Commutateur": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ba72caa8-9ac3-4860-8468-06722f2a4acd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "organization": "https://org66834f3d.crm4.dynamics.com",
+              "entityName": "crcf0_userses",
+              "$filter": "@variables('varFiltre')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecordsWithOrganization",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        },
+        "Envoyer_mail_et_ajouter_à_table_Journal": {
+          "foreach": "@outputs('LireDestinataires')?['body/value']",
+          "actions": {
+            "Envoyer_mail_notification": {
+              "foreach": "@outputs('LireTicket')?['body/value']",
+              "actions": {
+                "Envoyer_un_courrier_(V2)": {
+                  "metadata": {
+                    "operationMetadataId": "c5d8fe3d-9637-49c7-ab9b-251383898adf"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "emailMessage/To": "@items('Envoyer_mail_et_ajouter_à_table_Journal')?['crcf0_employeeemail']",
+                      "emailMessage/Subject": "AssetCare : ticket @{items('Envoyer_mail_notification')?['crcf0_identifiantduticket']} @{triggerBody()['text_1']}",
+                      "emailMessage/Body": "<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#F7F4FB;padding:24px 0;font-family:'Segoe UI',Arial,sans-serif;\">\n<tr><td align=\"center\">\n<table width=\"560\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#FFFFFF;border:1px solid #E2DBEE;border-radius:12px;\">\n<tr><td style=\"padding:20px 28px;border-bottom:3px solid #E3B53A;\">\n<table cellpadding=\"0\" cellspacing=\"0\"><tr>\n<td><img src=\"https://mjr.co.nz/wp-content/uploads/2026/04/General-Plumbing-Maintenance.webp\" width=\"40\" height=\"40\" alt=\"\" style=\"display:block;border:0;\"></td>\n<td style=\"padding-left:12px;font-size:22px;font-weight:700;color:#3B1F6B;\">AssetCare</td>\n</tr></table>\n</td></tr>\n<tr><td style=\"padding:28px;color:#16202F;font-size:15px;line-height:1.6;\">\n<p style=\"margin:0 0 16px;\">Bonjour @{items('Envoyer_mail_et_ajouter_à_table_Journal')?['crcf0_employeename']},</p>\n<p style=\"margin:0 0 20px;\">Le ticket <b>@{items('Envoyer_mail_notification')?['crcf0_identifiantduticket']}</b> a changé de statut :</p>\n<p style=\"margin:0 0 24px;\"><span style=\"background:#EDE4FB;color:#5B21B6;font-weight:600;padding:6px 14px;border-radius:999px;\">@{triggerBody()['text_1']}</span></p>\n<p style=\"margin:0;color:#5B6778;font-size:13px;\">Ouvrez l'application AssetCare pour voir le détail du ticket.</p>\n</td></tr>\n<tr><td style=\"padding:16px 28px;background:#3B1F6B;border-radius:0 0 12px 12px;color:#EDE5FA;font-size:12px;\">\nAssetCare, gestion des tickets de maintenance des équipements. Message automatique, merci de ne pas répondre.\n</td></tr>\n</table>\n</td></tr>\n</table>"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_gmail",
+                      "operationId": "SendEmailV2",
+                      "connectionName": "shared_gmail"
+                    }
+                  }
+                },
+                "Ajouter_une_nouvelle_ligne_dans_le_Table_Journal": {
+                  "runAfter": {
+                    "Envoyer_un_courrier_(V2)": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "26183dec-a90a-4dee-853b-65a26ab9c144"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "entityName": "crcf0_journals",
+                      "item/crcf0_eventtype": "Notification",
+                      "item/crcf0_message": "Email envoyer à +@{items('Envoyer_mail_et_ajouter_à_table_Journal')?['crcf0_employeeemail']}",
+                      "item/crcf0_ticketid": "@triggerBody()?['text']"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "CreateRecord",
+                      "connectionName": "shared_commondataserviceforapps"
+                    }
+                  }
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "b8239987-934a-4753-9834-60f680f71f58"
+              },
+              "type": "Foreach"
+            },
+            "ajouter_Erreur_à_table_Journals": {
+              "foreach": "@outputs('LireTicket')?['body/value']",
+              "actions": {
+                "Ajouter_une_nouvelle_ligne_à_l’environnement_sélectionné": {
+                  "metadata": {
+                    "operationMetadataId": "602d29ff-387e-4d07-a25e-f9b4366c6559"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "organization": "https://org66834f3d.crm4.dynamics.com",
+                      "entityName": "crcf0_journals",
+                      "item/crcf0_eventtype": "Erreur",
+                      "item/crcf0_message": "string(result('Appliquer_à_chacun'))",
+                      "item/crcf0_ticketid": "@items('ajouter_Erreur_à_table_Journals')?['crcf0_identifiantduticket']"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "CreateRecordWithOrganization",
+                      "connectionName": "shared_commondataserviceforapps"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Envoyer_mail_notification": [
+                  "Failed"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5b345303-44ab-40fd-a287-ac4421a6c233"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "LireDestinataires": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a57e986e-e254-49f4-913d-f3b28bf8af08"
+          },
+          "type": "Foreach"
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "Envoyer_mail_et_ajouter_à_table_Journal": [
+              "Succeeded",
+              "Skipped",
+              "Failed"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "cbef4aa3-b7f4-45e4-9541-6b01c86879c8"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {}
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

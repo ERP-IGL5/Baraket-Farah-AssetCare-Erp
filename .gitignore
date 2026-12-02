@@ -6,6 +6,8 @@
 *.key
 *.pem
 *.bak
+*.bkp
+~$*
 .DS_Store
 Thumbs.db
 .vscode/

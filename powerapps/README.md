@@ -6,11 +6,43 @@ Application canevas tablette, six écrans, sur Dataverse. Détail fonctionnel : 
 
 | Fichier | Contenu |
 |---|---|
-| `AssetCare.msapp` | export de l'application (Studio : *Fichier → Enregistrer sous → Cet ordinateur*) — **à ajouter** |
 | `ecrans/*.pa.yaml` | code source de référence des six écrans, lisible sur GitHub |
 | `assetcare_donnees_demo.xlsx` | données de démonstration importées dans Dataverse |
+| `modeles-word/fiche-intervention.docx` | modèle Word *Fiche d'intervention*, utilisé depuis l'application de gestion |
+| `captures/app-canevas/` | captures de l'application canevas, par rôle |
+| `captures/app-gestion/` | captures de l'application pilotée par modèle *AssetCare Gestion* |
 
-La version exacte de l'application est celle du `.msapp` et de la solution (`../solution/`). Les fichiers `.pa.yaml` sont la version générée, avant les retouches faites dans Studio (appels des flux, `Refresh`, numérotation).
+La version exacte de l'application est celle de la solution (`../solution/`, qui contient le `.msapp`). Les fichiers `.pa.yaml` sont la version générée, avant les retouches faites dans Studio (appels des flux, `Refresh`, numérotation).
+
+## Captures
+
+### Application canevas (`captures/app-canevas/`)
+
+| Rôle | Capture | Écran |
+|---|---|---|
+| Employé | `employe-1-accueil.png` | accueil : compteurs, actions rapides, choix du rôle de démonstration |
+| Employé | `employe-2-mes-equipements.png` | ses équipements, bouton *Signaler* |
+| Employé | `employe-3-nouveau-ticket.png` | choix de l'équipement, priorité, description, brouillon ou soumission |
+| Technicien | `technicien-1-mes-interventions.png` | tickets affectés, compte rendu, coût, démarrage |
+| Responsable IT | `responsable-it-1-accueil.png` | accueil : tickets en cours, en attente, à clôturer |
+| Responsable IT | `responsable-it-2-equipements.png` | parc complet (80 équipements) |
+| Responsable IT | `responsable-it-3-tous-les-tickets.png` | tous les tickets, filtrés par statut |
+| Responsable IT | `responsable-it-4-a-valider-et-affecter.png` | en attente, à affecter (technicien le moins chargé), à clôturer |
+
+<p>
+  <img src="captures/app-canevas/employe-3-nouveau-ticket.png" width="49%" alt="Nouveau ticket">
+  <img src="captures/app-canevas/responsable-it-4-a-valider-et-affecter.png" width="49%" alt="À valider et affecter">
+</p>
+
+### Application de gestion (`captures/app-gestion/`)
+
+| Capture | Contenu |
+|---|---|
+| `ticket-formulaire-1-demande.png` | formulaire Ticket, onglet *Demande* |
+| `ticket-formulaire-2-decision-affectation.png` | onglet *Décision et affectation* |
+| `ticket-formulaire-3-resolution.png` | onglet *Résolution* |
+| `interventions-liste-modeles-word.png` | liste des interventions et menu des modèles Word |
+| `fiche-intervention-generee.png` | fiche d'intervention INT-001 générée depuis le modèle Word |
 
 ## Installer
 

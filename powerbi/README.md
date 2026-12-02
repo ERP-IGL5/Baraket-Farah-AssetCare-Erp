@@ -2,11 +2,10 @@
 
 ## Contenu
 
+- `AssetCare.pbix` — tableau de bord Power BI Desktop.
 - `donnees/` — 5 fichiers CSV UTF-8 **100 % fictifs**, cohérents par identifiants.
 - `mesures_DAX.md` — mesures de base à créer manuellement dans Power BI Desktop.
 - `../docs/10-powerbi-tableau-de-bord.md` — modèle, relations, choix visuels et feuille de route.
-
-**Ce dossier ne contient pas encore de fichier `.pbix`** : il sera enregistré après la réalisation dans Power BI Desktop.
 
 ## Démarrage rapide
 

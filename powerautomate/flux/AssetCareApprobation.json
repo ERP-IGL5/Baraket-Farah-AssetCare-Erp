@@ -1,0 +1,520 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_e489a"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedapprovals_2d5ce"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      },
+      "shared_gmail": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedgmail_73be3"
+        },
+        "api": {
+          "name": "shared_gmail"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "b96ca2be-4261-4660-a066-8696f817192a"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "Ticket ID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Tapez votre entrée",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Initialiser_la_variable": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "4fe99233-f261-4a63-89da-4e1c84c24466"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varErreur",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialiser_la_variable_2": {
+          "runAfter": {
+            "Initialiser_la_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1cc08810-fdf5-4a9b-8056-7f182ac951a1"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varApprobateurs",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "TRY": {
+          "actions": {
+            "LireTicket": {
+              "metadata": {
+                "operationMetadataId": "f48ead7e-ab85-4435-95bd-5855c247d7dd"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "organization": "https://org66834f3d.crm4.dynamics.com",
+                  "entityName": "crcf0_tickets",
+                  "$filter": "crcf0_identifiantduticket eq '@{triggerBody()['text']}'",
+                  "$top": 1
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecordsWithOrganization",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            },
+            "PourLeTicket": {
+              "foreach": "@outputs('LireTicket')?['body/value']",
+              "actions": {
+                "StatutValide": {
+                  "actions": {
+                    "LireResponsables": {
+                      "metadata": {
+                        "operationMetadataId": "13283219-6127-44e2-a164-fe5af13e3ca0"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "organization": "https://org66834f3d.crm4.dynamics.com",
+                          "entityName": "crcf0_userses",
+                          "$filter": "crcf0_employeerole eq 'RESPONSABLE_IT'"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "ListRecordsWithOrganization",
+                          "connectionName": "shared_commondataserviceforapps"
+                        }
+                      }
+                    },
+                    "Appliquer_à_chacun": {
+                      "foreach": "@outputs('LireResponsables')?['body/value']",
+                      "actions": {
+                        "Ajouter_à_la_variable_de_chaîne": {
+                          "metadata": {
+                            "operationMetadataId": "f30a37ab-310c-41ab-9b19-37ce89c34841"
+                          },
+                          "type": "AppendToStringVariable",
+                          "inputs": {
+                            "name": "varApprobateurs",
+                            "value": "@{items('Appliquer_à_chacun')?['crcf0_employeeemail']} ;"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "LireResponsables": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "26b67851-3474-449f-aa3c-d1b45f742db5"
+                      },
+                      "type": "Foreach"
+                    },
+                    "Approbation": {
+                      "runAfter": {
+                        "Appliquer_à_chacun": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "bf55360a-280e-401c-96ca-d1609ba2649f"
+                      },
+                      "type": "OpenApiConnectionWebhook",
+                      "inputs": {
+                        "parameters": {
+                          "approvalType": "Basic",
+                          "WebhookApprovalCreationInput/title": "Approbation du ticket @{triggerBody()['text']}",
+                          "WebhookApprovalCreationInput/assignedTo": "@{variables('varApprobateurs')};",
+                          "WebhookApprovalCreationInput/details": "Équipement : @{items('PourLeTicket')?['crcf0_identifiantdelactif']}\nPriorité : @{items('PourLeTicket')?['crcf0_priorite']}\n Description : @{items('PourLeTicket')?['crcf0_descriptiondelincident']}",
+                          "WebhookApprovalCreationInput/enableNotifications": true,
+                          "WebhookApprovalCreationInput/enableReassignment": true
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                          "operationId": "StartAndWaitForAnApproval",
+                          "connectionName": "shared_approvals"
+                        }
+                      }
+                    },
+                    "LireApprobateur": {
+                      "runAfter": {
+                        "Approbation": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "233baf7b-5887-4559-bc3a-521e389d22e4"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "organization": "https://org66834f3d.crm4.dynamics.com",
+                          "entityName": "crcf0_userses",
+                          "$filter": "crcf0_employeeemail eq '@{first(body('Approbation')?['responses'])?['responder']?['email']}'",
+                          "$top": 1
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "operationId": "ListRecordsWithOrganization",
+                          "connectionName": "shared_commondataserviceforapps"
+                        }
+                      }
+                    },
+                    "Approuve": {
+                      "actions": {
+                        "Mettre_à_jour_une_ligne": {
+                          "metadata": {
+                            "operationMetadataId": "1dbc5fa5-f9b4-46f9-bb61-0e8164ccecff"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "entityName": "crcf0_tickets",
+                              "recordId": "@items('PourLeTicket')?['crcf0_ticketid']",
+                              "item/crcf0_datedapprobation": "@utcNow()",
+                              "item/crcf0_identifiantdelapprobateur": "@first(body('LireApprobateur')?['value'])?['crcf0_employeeid1']",
+                              "item/crcf0_statut": "Approuvé",
+                              "item/crcf0_identifiantduticket": "@triggerBody()['text']"
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "connectionName": "shared_commondataserviceforapps"
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "LireApprobateur": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "MotifVide": {
+                            "actions": {
+                              "Définir_une_variable_2": {
+                                "metadata": {
+                                  "operationMetadataId": "cc1cec81-7ffa-41a9-9afe-86014a0f01ad"
+                                },
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "varErreur",
+                                  "value": "Refus sans motif : le ticket @{triggerBody()['text']} reste en attente."
+                                }
+                              }
+                            },
+                            "else": {
+                              "actions": {
+                                "Mettre_à_jour_une_ligne_2": {
+                                  "metadata": {
+                                    "operationMetadataId": "b180ed10-b179-4124-91ce-56b755cec85a"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "parameters": {
+                                      "entityName": "crcf0_tickets",
+                                      "recordId": "@items('PourLeTicket')?['crcf0_ticketid']",
+                                      "item/crcf0_identifiantdelapprobateur": "@first(body('LireApprobateur')?['value'])?['crcf0_employeeid1']",
+                                      "item/crcf0_raisondurefus": "@first(body('Approbation')?['responses'])?['comments']",
+                                      "item/crcf0_statut": "Refusé"
+                                    },
+                                    "host": {
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                      "operationId": "UpdateOnlyRecord",
+                                      "connectionName": "shared_commondataserviceforapps"
+                                    }
+                                  }
+                                },
+                                "Exécuter_un_flux_enfant": {
+                                  "runAfter": {
+                                    "Mettre_à_jour_une_ligne_2": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "cb7e2c5d-159c-4d41-97a2-2a162e2585ac"
+                                  },
+                                  "type": "Workflow",
+                                  "inputs": {
+                                    "host": {
+                                      "workflowReferenceName": "9e1891e9-a3ea-f111-84e7-000d3a44ecc7"
+                                    },
+                                    "body": {
+                                      "text": "@triggerBody()['text']",
+                                      "text_1": "Refusé"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "expression": {
+                              "and": [
+                                {
+                                  "equals": [
+                                    "@empty(first(body('Approbation')?['responses'])?['comments'])",
+                                    "@true"
+                                  ]
+                                }
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "ae354379-6693-495c-ad64-641dfc3ffad5"
+                            },
+                            "type": "If"
+                          }
+                        }
+                      },
+                      "expression": {
+                        "or": [
+                          {
+                            "equals": [
+                              "@outputs('Approbation')?['body/outcome']",
+                              "Approve"
+                            ]
+                          },
+                          {
+                            "equals": [
+                              "@outputs('Approbation')?['body/outcome']",
+                              "Approuver"
+                            ]
+                          }
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "b15f9435-7359-4940-b384-7373a080bbb2"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Définir_une_variable": {
+                        "metadata": {
+                          "operationMetadataId": "0aec35ca-15ee-4f32-bf73-3055ccedaac7"
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "varErreur",
+                          "value": "Le ticket @{triggerBody()['text']} n'est plus en attente."
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@items('PourLeTicket')?['crcf0_statut']",
+                      "En attente d'approbation"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "cbd6fab3-fdce-4849-88b2-a07bbebd5d7b"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "LireTicket": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0c988870-283e-4309-9f47-e553440cbc3b"
+              },
+              "type": "Foreach"
+            },
+            "Condition": {
+              "actions": {
+                "Ajouter_une_nouvelle_ligne": {
+                  "metadata": {
+                    "operationMetadataId": "2b87657b-ac74-4718-9d22-a77abaae9d0a"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "entityName": "crcf0_journals",
+                      "item/crcf0_eventtype": "Erreur",
+                      "item/crcf0_message": "@variables('varErreur')",
+                      "item/crcf0_ticketid": "@triggerBody()['text']"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "CreateRecord",
+                      "connectionName": "shared_commondataserviceforapps"
+                    }
+                  }
+                },
+                "Terminer": {
+                  "runAfter": {
+                    "Ajouter_une_nouvelle_ligne": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "e68799ff-69b6-4d32-a974-a39d6c5391df"
+                  },
+                  "type": "Terminate",
+                  "inputs": {
+                    "runStatus": "Failed",
+                    "runError": {
+                      "message": "@variables('varErreur')"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "PourLeTicket": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@variables('varErreur')",
+                    ""
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "be0cc74a-bd95-4e36-a182-10405afb9347"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Initialiser_la_variable_2": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "35f952c9-d83b-4fe4-b853-6b7bcd59ed47"
+          },
+          "type": "Scope"
+        },
+        "CATCH": {
+          "actions": {
+            "Ajouter_une_nouvelle_ligne_2": {
+              "metadata": {
+                "operationMetadataId": "2cc6c9fd-b4c3-4908-8de0-bae794327280"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "crcf0_journals",
+                  "item/crcf0_eventtype": "Erreur",
+                  "item/crcf0_message": "@string(result('TRY'))",
+                  "item/crcf0_ticketid": "@triggerBody()['text']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            },
+            "Envoyer_un_courrier_(V2)": {
+              "runAfter": {
+                "Ajouter_une_nouvelle_ligne_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "30d9cd94-8810-4f7a-be55-8a3156b6ec46"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "emailMessage/To": "farah.baraket@etudiant-fst.utm.tn",
+                  "emailMessage/Subject": "AssetCare : erreur sur l'approbation du ticket @{triggerBody()['text']}",
+                  "emailMessage/Body": "<p>Le ticket reste en attente. Voir le Journal pour le détail.</p>"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_gmail",
+                  "operationId": "SendEmailV2",
+                  "connectionName": "shared_gmail"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "TRY": [
+              "Failed",
+              "Skipped",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1c74bea6-8427-4a63-8844-2f2ce679bf66"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -2,6 +2,19 @@
 
 Flux créés dans la solution **AssetCare** (environnement `ERP`), sur Dataverse. Export : solution complète dans [`../solution/`](../solution/). Les filtres utilisent les **noms logiques** listés dans [docs/13 §1](../docs/13-realisation-power-platform.md#1-données-dataverse).
 
+## Fichiers
+
+| Dossier / fichier | Contenu |
+|---|---|
+| `flux/AssetCareApprobation.json` | définition exportée du flux 1 |
+| `flux/AssetCareNotification.json` | définition exportée du flux 2 |
+| `flux/AssetCareRelance.json` | définition exportée du flux 3 |
+| `email/modele-email-assetcare.html` | modèle HTML des e-mails envoyés |
+| `email/apercus/` | e-mails reçus : employé, technicien, responsable IT (flux 1 et flux 3) |
+| `captures/` | concepteur des flux (voir [Preuves](#preuves)) |
+
+Ces JSON servent à la lecture ; pour installer les flux, importer la solution.
+
 Règles apprises pendant la construction :
 - toute expression (`utcNow()`, `first(...)`, `true`, `0`) doit être une **pastille fx**, jamais du texte ;
 - les valeurs venant de l'approbation (commentaires, répondant) se lisent par **expression**, sinon le concepteur ajoute des boucles inutiles ;
@@ -61,6 +74,18 @@ Règles apprises pendant la construction :
 
 `t` est lu avec `With({t: ...})` **avant** la mise à jour, car le ticket change de liste après.
 
-## Preuves à joindre (`captures/`)
+## Preuves
 
-Concepteur de chaque flux (blocs dépliés) ; historique d'exécution en réussite ; exécution approuvée, refusée, refus sans motif ; e-mails reçus ; table Journal ; deux exécutions successives du flux 3 (T08).
+| Capture | Contenu |
+|---|---|
+| `captures/flux1-approbation-try-catch.png` | flux 1 : variables, portée `TRY` (`LireTicket`, `StatutValide`, `Condition`), portée `CATCH` |
+| `captures/flux2-notification-1-commutateur.png` | flux 2 : déclencheur, `LireTicket`, commutateur sur l'événement |
+| `captures/flux2-notification-2-envoi-et-journal.png` | flux 2 : boucle d'envoi, ligne Journal, branche d'erreur |
+| `email/apercus/*.png` | e-mails reçus par chaque acteur |
+
+<p>
+  <img src="captures/flux1-approbation-try-catch.png" width="49%" alt="Flux 1 Approbation">
+  <img src="email/apercus/employe.png" width="49%" alt="E-mail reçu par l'employé">
+</p>
+
+**Encore à joindre :** concepteur du flux 3 ; historique d'exécution en réussite ; exécution approuvée, refusée, refus sans motif ; table Journal ; deux exécutions successives du flux 3 (T08).
