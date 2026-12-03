@@ -4,8 +4,7 @@
 
 1. Envoyer son **identifiant GitHub** au professeur via Classroom.
 2. Accepter l’invitation à l’organisation `ERP-IGL5`.
-3. Créer ensuite le dépôt avec le format demandé : `baraket-farah-assetcare-erp` (convention de l'énoncé : `nom-prenom-projet-erp`).
-4. Tant que l'invitation n'est pas reçue, on peut travailler en local et conserver les commits. **Le dépôt d'organisation n'est pas encore créé par ce dossier.**
+3. Créer ensuite le dépôt dans l'organisation. **Dépôt créé :** `ERP-IGL5/Baraket-Farah-AssetCare`.
 
 ## 1. Mettre le contenu dans un dépôt
 
@@ -21,15 +20,15 @@ Après création du dépôt vide dans l'organisation (et en remplaçant le nom) 
 
 ```bash
 git branch -M main
-git remote add origin https://github.com/ERP-IGL5/baraket-farah-assetcare-erp.git
+git remote add origin https://github.com/ERP-IGL5/Baraket-Farah-AssetCare.git
 git push -u origin main
 ```
 
-**Ne pas** exécuter `git remote add` avant de disposer de l'adresse réelle. Si le dépôt contient déjà un README distant, réconcilier l'historique au lieu de forcer le push.
+Si le dépôt contient déjà un README distant, réconcilier l'historique au lieu de forcer le push.
 
 ## 2. Créer le projet Kanban
 
-Dans l'onglet `Projects` de l'organisation, si les droits le permettent, créer un projet **Board** appelé :
+Dans l'onglet `Projects` de l'organisation, un projet **Board** a été créé ([capture](captures/github-kanban-suivi-projet.png)) :
 
 `Suivi du projet - AssetCare`
 
@@ -45,22 +44,21 @@ Avec GitHub Projects moderne, les colonnes du Board reflètent les valeurs d'un 
 
 ## 3. Étiquettes et champs
 
-Étiquettes recommandées : `analyse`, `diagrammes`, `nav`, `powerapps`, `powerautomate`, `tests`, `documentation`, `soutenance`, `bloque-acces`, `securite`, `powerbi`, `poc`.
+Étiquettes utilisées : `analyse`, `diagrammes`, `nav`, `powerapps`, `powerautomate`, `tests`, `documentation`, `soutenance`, `bloque-acces`, `securite`, `powerbi`, `poc`. L'étiquette `nav` est restée sur les Issues qui remplacent le travail NAV initial (06, 07, 08, 15) : elle désigne désormais le volet ERP réalisé dans Dynamics 365 (D18).
 
-Champs utiles : `Priority` (Haute/Normale/Basse), `Due date` (à définir), `Status`.
+Champs utiles : `Priority` (Haute/Normale/Basse), `Due date`, `Status`.
 
-## 4. Issues initiales
+## 4. Issues
 
-Copier les 18 propositions contenues dans [07-backlog-issues.md](07-backlog-issues.md) : chaque Issue doit mentionner son objectif, ses critères d'acceptation et sa date limite **réelle lorsque celle-ci sera décidée**.
+Les 18 Issues de [07-backlog-issues.md](07-backlog-issues.md) sont créées dans le dépôt, avec objectif et critères d'acceptation. Au passage en V1.0 : les 18 Issues sont terminées.
 
-- Commencer par la conception : Issues 01–04 et 18 (validation de la conception).
-- Issue 06 (POC) : première tâche d'implémentation, après validation de la conception.
-- Placer les tâches d'intégration nécessitant NAV et les licences dans `Backlog` ou les marquer `bloque-acces`.
-- Une fois un document relu, déplacer son Issue de `En cours` à `En revue`, puis à `Terminé` après validation.
+- Une fois un travail relu, son Issue passe de `En cours` à `En revue`, puis à `Terminé` après validation.
 
 ## 5. Branches et PR
 
-Branches suggérées : `docs/cahier-des-charges`, `docs/diagrammes`, puis `feature/nav-tickets`, `feature/powerapps-employee`, `feature/flows-approval`.
+Branches suggérées : `docs/cahier-des-charges`, `docs/diagrammes`, puis `feature/dataverse-tickets`, `feature/powerapps-employee`, `feature/flows-approval`.
+
+Le travail est versionné sur `main`, un commit par groupe logique.
 
 Pour chaque fonctionnalité importante : branche → petit commit descriptif → Pull Request vers `main` → relecture et fusion. Pour un projet individuel, la PR sert aussi à expliquer et justifier les choix.
 
@@ -69,8 +67,7 @@ Pour chaque fonctionnalité importante : branche → petit commit descriptif →
 - Ne pas déclarer une Issue « terminée » avant son acceptation et la présence de preuves.
 - Ne pas publier de clés API, tokens, mots de passe ou données réelles.
 - Conserver les fichiers sources de diagrammes, exports, captures et instructions d'import.
-- La liste des Issues peut être préparée maintenant ; la création effective exige un dépôt et les droits GitHub.
 
-## Mise à jour V0.2 — Bonus à planifier
+## Bonus
 
-Ajouter les Issues 15 (sécurité avancée), 16 (Power BI) et 17 (jeu de données test) selon `07-backlog-issues.md`. Elles ne sont **pas créées automatiquement** dans l'organisation GitHub.
+Les Issues 15 (sécurité avancée), 16 (Power BI) et 17 (jeu de données test) sont créées et fermées ; voir [07-backlog-issues.md](07-backlog-issues.md).

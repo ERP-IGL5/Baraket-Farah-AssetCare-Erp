@@ -1,6 +1,6 @@
-# AssetCare — Cahier des charges fonctionnel (V0.3)
+# AssetCare — Cahier des charges fonctionnel (V1.0)
 
-**État : brouillon de conception — à valider avant développement**
+**État : version 1.0, réalisée sur Microsoft Dynamics 365 en cloud / Dataverse** (décision [D18](12-decisions-conception.md#10-décisions-de-la-version-10)).
 
 ## 1. Contexte et problème
 
@@ -31,7 +31,7 @@ Centraliser le parc d’équipements et le cycle de maintenance corrective : dé
 | Gérer le catalogue d’équipements | Non | Oui | Lecture limitée |
 | Consulter les rapports globaux | Non | Oui | Non |
 
-Les droits doivent être contrôlés côté NAV/service, et pas seulement par masquage des écrans Power Apps.
+Les droits doivent être contrôlés côté serveur (rôles de sécurité et règles métier Dataverse), et pas seulement par masquage des écrans Power Apps.
 
 ## 5. Histoires utilisateur principales
 
@@ -66,7 +66,7 @@ Les droits doivent être contrôlés côté NAV/service, et pas seulement par ma
 
 - Affichage ergonomique pour mobile/tablette dans Power Apps.
 - Autorisations contrôlées côté données/API, même si des éléments de l’UI sont cachés.
-- Gestion des erreurs de synchronisation : aucune approbation ne doit apparaître réussie si NAV n’a pas confirmé l’écriture.
+- Gestion des erreurs : aucune approbation ne doit apparaître réussie si Dataverse n’a pas confirmé l’écriture (blocs Try/Catch des flux, journalisation des erreurs).
 - Historique des interventions consultable par le responsable et le technicien autorisé.
 - Données de démonstration reproductibles ; documentation des limites et licences.
 
@@ -85,19 +85,19 @@ Les droits doivent être contrôlés côté NAV/service, et pas seulement par ma
 
 ## 9. Livrables visés
 
-Objets NAV et Report, app Power Apps (≥4 écrans), 3 flux Power Automate, Web Services, rôles, diagrammes, documentation, tests, GitHub et vidéo de 5–8 min.
+Objets ERP dans Dynamics 365 (tables Dataverse, règles métier, application pilotée par modèle), document de type Report (modèle Word, Power BI), app Power Apps (≥4 écrans), 3 flux Power Automate, API OData, rôles de sécurité, diagrammes, documentation, tests, GitHub et vidéo de 5–8 min. État de chaque livrable : [matrice des exigences](08-matrice-exigences.md).
 
 ## 10. Questions ouvertes
 
-Regroupées avec leurs décisions provisoires dans [`12-decisions-conception.md`](12-decisions-conception.md) (§3 hypothèses à prouver, §6 questions à valider avec l'enseignant).
+Les questions de conception sont tranchées : voir [`12-decisions-conception.md`](12-decisions-conception.md), en particulier D18 (plateforme Dynamics 365, confirmée par l'enseignant).
 
-## 11. Extension validée en V0.2 — Bonus sécurité et Power BI
+## 11. Extension — Bonus sécurité et Power BI
 
-Le périmètre comprend désormais **deux bonus visés** (à implémenter après les accès) :
+Le périmètre comprend **deux bonus** :
 
-1. **Sécurité avancée par utilisateur** : employés limités à leurs équipements/tickets, techniciens à leurs interventions, responsables IT aux données globales ; validations côté NAV/API, y compris en cas d'accès direct. Matrice, règles et tests : [`09-securite-avancee.md`](09-securite-avancee.md).
-2. **Power BI** : tableau de bord du responsable IT comportant volumes de tickets, taux de résolution, priorités, coûts et délais. Prototype CSV réalisable sans NAV ; connexion OData ultérieure selon version et licences. Guide : [`10-powerbi-tableau-de-bord.md`](10-powerbi-tableau-de-bord.md).
+1. **Sécurité avancée par utilisateur** : employés limités à leurs tickets, techniciens à leurs interventions, responsables IT à l'organisation entière ; contrôles côté serveur par les rôles de sécurité et les règles métier Dataverse, y compris en cas d'accès direct par l'API. Réalisation et tests : [`09-securite-avancee.md`](09-securite-avancee.md).
+2. **Power BI** : tableau de bord du responsable IT comportant volumes de tickets, taux de résolution, priorités, coûts et délais, connecté à Dataverse par l'API OData. Guide : [`10-powerbi-tableau-de-bord.md`](10-powerbi-tableau-de-bord.md).
 
-Un **jeu de données fictif documenté** est également préparé et vérifiable localement : [`../tests/jeu-de-donnees.md`](../tests/jeu-de-donnees.md).
+Un **jeu de données fictif documenté** est également fourni et vérifiable localement : [`../tests/jeu-de-donnees.md`](../tests/jeu-de-donnees.md).
 
-**Rappel d'avancement :** cette extension constitue une conception. Les contrôles de sécurité effectifs, le fichier Power BI `.pbix` et l'intégration NAV restent à réaliser et à tester.
+**Avancement :** les deux bonus sont réalisés et testés, y compris avec un second compte (voir [plan de tests](../tests/plan-de-tests.md), T09).

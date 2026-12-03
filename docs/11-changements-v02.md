@@ -1,4 +1,8 @@
-# AssetCare — Historique de conception V0.2
+# AssetCare — Historique des versions (V0.2 à V1.0)
+
+La dernière version est en bas : [Version 1.0](#version-10--passage-à-dynamics-365).
+
+# Historique de conception V0.2
 
 **Modifications par rapport à la V0.1 :**
 
@@ -50,3 +54,22 @@ Corrections issues de l'évaluation de la V0.2 :
 | Matrice et tests mis à jour | `docs/08`, `tests/plan-de-tests.md` |
 
 **Toujours non réalisé :** objets NAV, Report, publication OData, sécurité avancée, `.pbix`, GitHub, rapport et vidéo.
+
+# Version 1.0 — passage à Dynamics 365
+
+La cible Dynamics NAV 2018 est abandonnée : le projet est réalisé sur **Dynamics 365 en cloud / Dataverse** (environnement `ERP`, bac à sable), décision **D18** confirmée par l'enseignant. Les objets NAV prévus ont chacun un équivalent (tableau de D18). Les entrées V0.2 à V0.5 ci-dessus sont conservées comme historique.
+
+| Changement | Détail |
+|---|---|
+| Plateforme | Dynamics 365 / Dataverse remplace NAV 2018 — D18, `docs/12` §10 |
+| Paramétrage | Numérotation automatique `TCK-` / `INT-` ; 3 rôles de sécurité (Employé, Technicien, Responsable IT), aucune suppression — `docs/13` §1-§2 |
+| Règles métier serveur | *Motif de refus obligatoire*, *Compte rendu et coût obligatoires* — `docs/13` §3 |
+| Application pilotée par modèle | *AssetCare Gestion* : vues, formulaire Ticket à 3 onglets, Journal — `docs/13` §4.2 |
+| Report | Modèle Word *Fiche d'intervention* et rapport Power BI — `docs/13` §6 et §8 |
+| API OData | API Web Dataverse v9.2 documentée — `docs/13` §7 |
+| Power BI | `AssetCare.pbix` dans Desktop, connecté à Dataverse par OData ; service en ligne non activé — `docs/10` |
+| Flux 1 | E-mail de refus envoyé directement, sans flux enfant (`ChildFlowUnsupportedForInvokerConnections`) — D19 |
+| GitHub | Dépôt, Kanban et 18 Issues créés et terminés — `docs/06`, `docs/07` |
+| Documentation | Toute la documentation alignée sur Dynamics 365 ; matrice et plan de tests T01-T10 en statuts réels — `docs/08`, `tests/plan-de-tests.md` |
+
+**Terminé :** vidéo de démonstration (Issue 14), test avec un second compte (T09), tests T01 à T10 réussis.

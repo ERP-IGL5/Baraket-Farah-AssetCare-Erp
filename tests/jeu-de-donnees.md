@@ -30,12 +30,12 @@ Depuis la racine du dépôt :
 python scripts/verifier_donnees.py
 ```
 
-Le script contrôle les clés uniques, les références, les rôles du technicien, les statuts, les dates, les coûts et quelques invariants. **Ce n'est pas un test d'autorisation NAV**.
+Le script contrôle les clés uniques, les références, les rôles du technicien, les statuts, les dates, les coûts et quelques invariants. **Ce n'est pas un test des rôles de sécurité Dataverse**.
 
 ## Précautions
 
-- Utiliser exclusivement les cinq CSV de `powerbi/donnees` pour Power BI.
-- Après intégration avec NAV, conserver ce jeu synthétique pour des tests reproductibles ; ne jamais l'assimiler à des exports de NAV.
+- Le rapport Power BI lit Dataverse par l'API OData ; les cinq CSV de `powerbi/donnees` servent de jeu de test hors ligne.
+- Conserver ce jeu synthétique pour des tests reproductibles ; ne jamais l'assimiler à un export de Dataverse.
 
 ## Régénérer le jeu
 

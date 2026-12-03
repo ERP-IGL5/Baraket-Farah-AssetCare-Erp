@@ -1,6 +1,6 @@
 # AssetCare — Mesures DAX (à copier dans Power BI Desktop)
 
-> Importer les CSV et vérifier les types/relations avant de coller ces mesures. Les noms de colonnes utilisés ici correspondent exactement aux CSV dans `donnees/`.
+> Vérifier les types et relations avant de coller ces mesures. Les noms de tables et de colonnes utilisés ici sont ceux du jeu CSV (`donnees/`). Avec la source Dataverse par OData, renommer les requêtes (`tickets`, `interventions`, `equipements`) et les colonnes dans Power Query pour retrouver ces noms, ou adapter les mesures. Les mesures sont en place dans `AssetCare.pbix`.
 
 ```dax
 Nombre équipements = DISTINCTCOUNT(equipements[AssetID])

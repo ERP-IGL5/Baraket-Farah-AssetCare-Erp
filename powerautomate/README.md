@@ -1,4 +1,4 @@
-# Power Automate — les trois flux (V0.5)
+# Power Automate — les trois flux (V1.0)
 
 Flux créés dans la solution **AssetCare** (environnement `ERP`), sur Dataverse. Export : solution complète dans [`../solution/`](../solution/). Les filtres utilisent les **noms logiques** listés dans [docs/13 §1](../docs/13-realisation-power-platform.md#1-données-dataverse).
 
@@ -24,7 +24,7 @@ Règles apprises pendant la construction :
 
 ## Flux 2 — `AssetCareNotification`
 
-- **Déclencheur :** Power Apps (V2), entrées `TicketID` et `Evenement`.
+- **Déclencheur :** Power Apps (V2), entrées `TicketID` et `Evenement` (Affecté, Résolu, Clôturé ; le refus est notifié par le flux 1, D19).
 - `varFiltre` (chaîne) ; `LireTicket` (Tickets, 1 ligne).
 - **Basculer** sur `Evenement` : chaque cas définit `varFiltre`.
   - Refusé, Clôturé : `crcf0_employeeid1 eq '<RequesterID>'`
@@ -47,7 +47,7 @@ Règles apprises pendant la construction :
   - `LireApprobateur` : adresse du répondant convertie en `UserID`.
   - Condition `Approuve` (`Approve` **ou** `Approuver`) :
     - oui : mise à jour du ticket (`Approuvé`, date, approbateur). L'ID de ligne est `items('PourLeTicket')?['crcf0_ticketid']`, et non le numéro TCK.
-    - non : condition `MotifVide` ; sans motif, `varErreur` et le ticket reste en attente (T04) ; avec motif, `Refusé` + motif, puis flux enfant `AssetCareNotification` (Refusé).
+    - non : condition `MotifVide` ; sans motif, `varErreur` et le ticket reste en attente (T04) ; avec motif, `Refusé` + motif, puis **e-mail de refus envoyé directement** au demandeur. Pas de flux enfant (D19) : les flux enfants sont incompatibles avec les connexions « utilisateurs en exécution seule » (`ChildFlowUnsupportedForInvokerConnections`).
   - Si `varErreur` n'est pas vide : ligne `Erreur` dans le Journal, puis **Terminer** (Échec).
 - **Portée `Catch`**, exécutée si TRY échoue, expire ou est ignorée : ligne `Erreur` avec `string(result('TRY'))`, et e-mail d'alerte.
 
@@ -61,7 +61,7 @@ Règles apprises pendant la construction :
   - boucle : `LireRelances` dans le Journal (même ticket, `Relance`, depuis 24 h) ; condition **anti-doublon** `length(...) = 0` : e-mail, ligne `Relance`, incrément du compteur ;
   - si `varNbRelances > 0` : e-mail récapitulatif.
 - E-mail d'alerte à l'administrateur, exécuté **seulement si `Principal` échoue ou expire**.
-- **Licence :** un flux planifié utilisant Dataverse exige une licence Power Automate Premium. _À compléter : solution retenue (essai Premium, association à l'application, ou déclenchement depuis l'application)._
+- **Licence :** un flux planifié utilisant Dataverse exige une licence Power Automate Premium. Licence en place : le flux s'exécute chaque jour (D17).
 
 ## Appels depuis Power Apps
 
@@ -88,4 +88,4 @@ Règles apprises pendant la construction :
   <img src="email/apercus/employe.png" width="49%" alt="E-mail reçu par l'employé">
 </p>
 
-**Encore à joindre :** concepteur du flux 3 ; historique d'exécution en réussite ; exécution approuvée, refusée, refus sans motif ; table Journal ; deux exécutions successives du flux 3 (T08).
+Exécutions (approuvée, refusée, refus sans motif, deux exécutions successives du flux 3) vérifiées : voir le [plan de tests](../tests/plan-de-tests.md).

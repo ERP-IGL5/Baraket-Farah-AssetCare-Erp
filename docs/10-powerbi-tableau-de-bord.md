@@ -1,6 +1,6 @@
-# AssetCare — Bonus Power BI : conception du dashboard V0.2
+# AssetCare — Bonus Power BI : tableau de bord (V1.0)
 
-> **Statut : modèle, données fictives et mesures préparés ; aucun `.pbix` n'est encore créé.** Le tableau peut être construit **hors ligne avec Power BI Desktop** à partir des CSV de `powerbi/donnees/`. Le raccordement NAV sera étudié après obtention de l'environnement.
+> **Statut : réalisé.** Le rapport [`powerbi/AssetCare.pbix`](../powerbi/AssetCare.pbix) est construit dans **Power BI Desktop**, connecté à **Dataverse par l'API OData** (connecteur *Flux OData*, `https://org66834f3d.crm4.dynamics.com/api/data/v9.2/`). Le **service Power BI en ligne n'est pas activé** pour le tenant universitaire : pas de publication. Les CSV de `powerbi/donnees/` restent un jeu de test hors ligne.
 
 ## Objectif métier
 
@@ -20,13 +20,15 @@ Aider le responsable IT à connaître la charge de maintenance, les pannes récu
 
 ## Sources
 
-| CSV fictif | Rôle Power BI | Clé |
-|---|---|---|
-| `utilisateurs.csv` | Référentiel pour auteur/technicien (facultatif pour les visuels initiaux) | `UserID` |
-| `equipements.csv` | Dimension équipements | `AssetID` |
-| `tickets.csv` | Fait tickets | `TicketID` |
-| `interventions.csv` | Fait interventions | `InterventionID` |
-| `historique_statuts.csv` | Historique pour analyses avancées | `EventID` |
+Source principale : **Dataverse, via l'API OData**. Le jeu CSV fictif garde la même structure logique et sert de test hors ligne.
+
+| Ensemble OData (Dataverse) | CSV fictif équivalent | Rôle Power BI | Clé |
+|---|---|---|---|
+| `crcf0_userses` | `utilisateurs.csv` | Référentiel pour auteur/technicien (facultatif pour les visuels initiaux) | `UserID` |
+| `crcf0_equipements` | `equipements.csv` | Dimension équipements | `AssetID` |
+| `crcf0_tickets` | `tickets.csv` | Fait tickets | `TicketID` |
+| `crcf0_interventions` | `interventions.csv` | Fait interventions | `InterventionID` |
+| `crcf0_journals` | `historique_statuts.csv` | Journal (Dataverse) / historique des statuts (CSV) | `EventID` (CSV) |
 
 **Relations simples conseillées :**
 - `equipements[AssetID]` (1) → `tickets[AssetID]` (*) : filtre de l'équipement vers le ticket.
@@ -38,12 +40,12 @@ Toutes les relations sont proposées en **sens unique**. Prévoir une table cale
 
 ## Préparer les données dans Power BI Desktop
 
-1. Obtenir les données → **Texte/CSV** ; importer les fichiers un par un dans `powerbi/donnees/` (encodage UTF-8).
-2. Dans Power Query, vérifier les types : clés et catégories = Texte ; `CreatedAt`, `SubmittedAt`, `ApprovedAt`, `StartedAt`, `FinishedAt`, `ResolvedAt`, `ClosedAt`, `ChangedAt` = Date/heure ; `CostDT` = Nombre décimal (locale adaptée).
+1. Obtenir les données → **Flux OData** ; URL `https://org66834f3d.crm4.dynamics.com/api/data/v9.2/`, compte d'organisation. Sélectionner les ensembles du tableau ci-dessus. (Hors ligne : **Texte/CSV** sur `powerbi/donnees/`, encodage UTF-8.)
+2. Dans Power Query, vérifier les types : clés et catégories = Texte ; `CreatedAt`, `SubmittedAt`, `ApprovedAt`, `StartedAt`, `FinishedAt`, `ResolvedAt`, `ClosedAt` = Date/heure (stockées en texte dans Dataverse) ; `CostDT` = Nombre décimal (locale adaptée). Noms logiques des colonnes : [docs/13 §1](13-realisation-power-platform.md#1-données-dataverse).
 3. Les champs vides doivent rester des **nulls** ; aucune date fictive de remplacement.
-4. Appliquer les relations ci-dessus ; contrôler les ID uniques et l'intégrité référentielle.
-5. Ajouter les mesures dans `powerbi/mesures_DAX.md`, puis construire les deux pages.
-6. Enregistrer localement sous `powerbi/AssetCare_Analytics.pbix` **après création réelle** et ajouter des captures dans le dépôt.
+4. Appliquer les relations ci-dessus ; contrôler les ID uniques et l'intégrité référentielle (non garantie par Dataverse, D12).
+5. Ajouter les mesures de `powerbi/mesures_DAX.md`, puis construire les deux pages.
+6. Le fichier est enregistré sous `powerbi/AssetCare.pbix`.
 
 ## Définitions des KPI
 
@@ -53,14 +55,13 @@ Toutes les relations sont proposées en **sens unique**. Prévoir une table cale
 - **Coût des interventions** = somme de `CostDT` des interventions **terminées**.
 - **Délai moyen de résolution** = moyenne des durées de `CreatedAt` à `ResolvedAt` parmi les tickets résolus/clôturés ; ce n'est **pas** un temps de travail technicien.
 
-## Connexion future à NAV
+## Connexion à Dataverse par OData
 
-Une fois l'environnement disponible, vérifier la publication OData des équipements, tickets et interventions, le type d'authentification, le schéma exposé et le mode d'hébergement. Power BI possède un connecteur **Flux OData**. Une passerelle peut être nécessaire pour l'actualisation d'une source locale. Remplacer la source CSV en conservant les colonnes logiques du modèle, sans contourner les permissions NAV.
+Le rapport lit l'**API Web Dataverse (OData v4)** de l'environnement `ERP`. L'authentification se fait avec le compte Microsoft 365 de l'utilisateur : les rôles de sécurité Dataverse de ce compte s'appliquent aux données lues. La source étant en cloud, aucune passerelle n'est nécessaire.
 
-**Limites :** aucun accès NAV ne permet aujourd'hui de confirmer la compatibilité des schémas, l'actualisation ou la disponibilité des droits/licences. Les CSV ne sont pas synchronisés avec NAV.
+**Limites :** le service Power BI en ligne n'est pas activé pour le tenant universitaire, donc pas de publication ni d'actualisation planifiée : l'actualisation se fait dans Desktop. Les CSV ne sont pas synchronisés avec Dataverse.
 
 ### Sources Microsoft (documentation officielle)
 
 - https://learn.microsoft.com/en-us/power-query/connectors/odata-feed
-- https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-desktop-file-onedrive
-- https://learn.microsoft.com/en-us/connectors/dynamicsnavision/
+- https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/overview

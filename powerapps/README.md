@@ -1,6 +1,6 @@
-# Power Apps — application AssetCare (V0.5)
+# Power Apps — applications AssetCare (V1.0)
 
-Application canevas tablette, six écrans, sur Dataverse. Détail fonctionnel : [docs/13](../docs/13-realisation-power-platform.md).
+Deux applications sur Dataverse (Dynamics 365) : l'**application canevas** *AssetCare* (tablette, six écrans) et l'**application pilotée par modèle** *AssetCare Gestion* (vues, formulaire Ticket à 3 onglets, Journal, modèles Word). Détail fonctionnel : [docs/13](../docs/13-realisation-power-platform.md).
 
 ## Fichiers
 
@@ -69,4 +69,4 @@ En aperçu (F5), les boutons **Employé / Technicien / Responsable IT** de l'acc
 
 ## Limites
 
-Voir [docs/13 §6](../docs/13-realisation-power-platform.md#6-limites-connues).
+Voir [docs/13 §10](../docs/13-realisation-power-platform.md#10-limites-et-perspectives).

@@ -1,6 +1,6 @@
-# AssetCare — Décisions de conception et plan de validation (V0.3)
+# AssetCare — Décisions de conception et de réalisation (V1.0)
 
-> **Statut : conception à valider.** Aucune hypothèse technique ci-dessous n'est encore prouvée : elles sont regroupées en §3 et seront vérifiées par un *POC* (Issue 06) **avant** tout développement.
+> **Statut : version 1.0.** Les §1 à §8 sont l'**historique de la conception V0.3–V0.4**, quand la cible était Dynamics NAV 2018 : ils sont conservés pour la traçabilité. La cible NAV a été abandonnée au profit de **Dynamics 365 en cloud / Dataverse** (D11, puis **D18** au §10). Les mentions de NAV, de Codeunit ou de triggers dans les §1 à §8 ne décrivent donc **pas** la réalisation ; l'équivalence est donnée dans le tableau de D18.
 
 ## 1. Règle d'or
 
@@ -126,4 +126,25 @@ Prises pendant la construction de l'application et des flux. Détail : [docs/13]
 | **D14** | Flux 1 **répond immédiatement** à Power Apps, puis attend l'approbation | Sinon l'application attend la décision humaine et échoue (502, environ 2 minutes) |
 | **D15** | **Affectation équilibrée** : techniciens triés par charge, plafond de 3 tickets actifs, recommandation et bouton « au moins chargé », tickets triés par priorité | Évite de surcharger un technicien et traite les urgences d'abord |
 | **D16** | Événement **Résolu** notifié aux responsables **et** au demandeur | L'employé sait que l'équipement est utilisable avant la clôture |
-| **D17** | Flux 3 planifié : licence Power Automate Premium requise pour Dataverse | _À compléter : solution retenue (essai Premium, association à l'application, ou déclenchement depuis l'application)_ |
+| **D17** | Flux 3 planifié : licence Power Automate Premium requise pour Dataverse | Licence Premium en place : le flux planifié s'exécute chaque jour |
+
+## 10. Décisions de la version 1.0
+
+| # | Décision | Justification / conséquence |
+|---|---|---|
+| **D18** | **Le projet est réalisé sur Dynamics 365 en cloud / Dataverse** (environnement `ERP`, bac à sable), et non sur Dynamics NAV 2018 | Contexte : le serveur et la licence NAV sur site n'étaient pas disponibles (installation de NAV 2018 en échec, voir §8 ; H1 jamais prouvée). D11 en faisait une solution provisoire ; D18 la rend définitive. **Décision confirmée par l'enseignant.** Chaque type d'objet NAV attendu a un équivalent (tableau ci-dessous) |
+| **D19** | **L'e-mail de refus est envoyé directement dans le flux `AssetCareApprobation`**, sans appeler `AssetCareNotification` comme flux enfant | Les flux enfants sont incompatibles avec les connexions « utilisateurs en exécution seule » : erreur `ChildFlowUnsupportedForInvokerConnections`. Le flux 2 reste appelé par l'application pour Affecté, Résolu et Clôturé |
+
+**Équivalence NAV → Dynamics 365 (D18)**
+
+| Objet NAV prévu | Équivalent réalisé dans Dynamics 365 |
+|---|---|
+| Table | Table Dataverse (Users, Assets, Tickets, Interventions, Journal) |
+| Page | Formulaires, vues et application pilotée par modèle *AssetCare Gestion* (et application canevas) |
+| Codeunit | Règles métier Dataverse et flux Power Automate |
+| Report | Modèle Word *Fiche d'intervention* et rapport Power BI |
+| XMLport | Import Excel (données de démonstration) et API Web Dataverse OData v4 |
+
+Conséquences : les hypothèses H1 à H7 (§3), propres au connecteur NAV, sont sans objet ; les jeux de permissions NAV deviennent des rôles de sécurité Dataverse ; l'identité `USERID()` devient l'utilisateur Microsoft 365 connecté. Détail : [docs/13](13-realisation-power-platform.md).
+
+> **Note sur les exports :** la solution `AssetCare_1_0_0_2.zip` et `powerautomate/flux/AssetCareApprobation.json` contiennent encore l'action d'appel du flux enfant : ils sont antérieurs à D19. La version déployée applique D19.

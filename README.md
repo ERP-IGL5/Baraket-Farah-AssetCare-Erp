@@ -6,11 +6,12 @@
 
 <p align="center">
   <b>Gestion des pannes d'équipements et des interventions de maintenance</b><br>
-  Power Apps · Power Automate · Dataverse · Microsoft Dynamics NAV
+  Dynamics 365 · Dataverse · Power Apps · Power Automate · Power BI
 </p>
 
 <p align="center">
-  Projet ERP — IGL5, Faculté des Sciences de Tunis
+  Projet ERP — IGL5, Faculté des Sciences de Tunis<br>
+  <b>Version 1.0</b>
 </p>
 
 ---
@@ -20,6 +21,12 @@
 Dans une entreprise, une panne d'ordinateur, d'imprimante ou de serveur se signale souvent par téléphone ou par un message perdu. Personne ne sait qui la traite, depuis quand elle attend, ni combien coûtent les réparations.
 
 **AssetCare** remplace ces échanges par un circuit unique : l'employé déclare la panne, le responsable IT la valide et l'affecte, le technicien la répare et documente son intervention. Chaque étape est tracée, notifiée et relancée si elle traîne.
+
+Le projet est réalisé sur **Microsoft Dynamics 365 en cloud** : les données et les règles métier sont dans **Dataverse** (environnement `ERP`, de type bac à sable), les écrans dans **Power Apps**, les automatisations dans **Power Automate** et le tableau de bord dans **Power BI**. Ce choix remplace Dynamics NAV 2018, prévu au départ (décision [D18](docs/12-decisions-conception.md#10-décisions-de-la-version-10)).
+
+## Statut du projet
+
+**Version 1.0** : application canevas, application pilotée par modèle *AssetCare Gestion*, trois flux, rôles de sécurité, règles métier, modèle Word, API OData et rapport Power BI réalisés. Ce qui reste ouvert est listé dans la [matrice des exigences](docs/08-matrice-exigences.md) et le [plan de tests](tests/plan-de-tests.md).
 
 ## Aperçu
 
@@ -95,34 +102,38 @@ stateDiagram-v2
 ```mermaid
 flowchart LR
     U([Employé · Technicien · Responsable IT]) --> APP[Power Apps<br/>application canevas]
-    APP -- lecture / écriture --> DV[(Dataverse<br/>Users · Assets · Tickets<br/>Interventions · Journal)]
+    R([Responsable IT]) --> MDA[AssetCare Gestion<br/>application pilotée par modèle]
+    APP -- lecture / écriture --> DV[(Dataverse<br/>Users · Assets · Tickets<br/>Interventions · Journal<br/>rôles · règles métier)]
+    MDA --> DV
     APP -- lance --> F1[Flux 1<br/>Approbation]
     APP -- lance --> F2[Flux 2<br/>Notification]
-    F1 -- flux enfant --> F2
     SCH([Chaque jour 08:00]) --> F3[Flux 3<br/>Relance]
     F1 & F2 & F3 --> DV
-    F1 -. Approbations .-> M[Outlook · Teams]
+    F1 -. Approbations, e-mail de refus .-> M[Outlook · Teams]
     F2 & F3 -. e-mails .-> M
-    DV -. cible .-> NAV[(Dynamics NAV 2018<br/>objets, Report, OData)]
+    DV -- API OData v4 --> BI[Power BI Desktop]
 ```
 
-- **Dataverse** sert de base au prototype. Les tables sont reliées par des identifiants fonctionnels (`TCK-`, `AST-`, `EMP-`), comme les codes de NAV, pour que la bascule vers **Dynamics NAV** ne réécrive pas l'application.
+- **Dataverse** est la base de l'ERP. Les tables sont reliées par des identifiants fonctionnels en texte (`TCK-`, `AST-`, `EMP-`), voir D12.
+- Les contrôles importants sont faits **côté serveur** : rôles de sécurité Dataverse et règles métier de table (motif de refus, compte rendu et coût obligatoires).
 - Toute erreur d'un flux est **journalisée** dans la table `Journal`, avec une alerte par e-mail (blocs *Try/Catch*).
 
 ## Technologies
 
 | Domaine | Outil |
 |---|---|
-| Interface | Power Apps (canevas, responsive, Power Fx) |
-| Données | Microsoft Dataverse |
+| ERP | Microsoft Dynamics 365 en cloud (environnement `ERP`, bac à sable) |
+| Données et règles | Microsoft Dataverse (tables, numérotation automatique, règles métier, rôles de sécurité) |
+| Interface | Power Apps : application canevas (responsive, Power Fx) et application pilotée par modèle *AssetCare Gestion* |
 | Automatisation | Power Automate (Approbations, Office 365 Outlook, Dataverse) |
-| ERP cible | Microsoft Dynamics NAV 2018 |
-| Tableau de bord | Power BI (prototype : données fictives et mesures DAX) |
+| Document | Modèle Word *Fiche d'intervention* |
+| Intégration | API Web Dataverse (OData v4) |
+| Tableau de bord | Power BI Desktop, connecté à Dataverse par l'API OData |
 | Suivi | GitHub Projects, Issues, pull requests |
 
 ## Installation
 
-**Prérequis :** un environnement Power Platform avec Dataverse, et une licence couvrant les connecteurs Premium pour le flux planifié.
+**Prérequis :** un environnement Dynamics 365 / Power Platform avec Dataverse, une licence Power Apps pour chaque utilisateur, et une licence couvrant les connecteurs Premium pour le flux planifié.
 
 1. **Importer la solution** : sur make.powerapps.com, *Solutions → Importer une solution*, puis le fichier de [`solution/`](solution/). L'application, les trois flux et les cinq tables sont installés ensemble.
 2. **Valider les connexions** (Dataverse, Office 365 Outlook, Approbations) proposées pendant l'import.
@@ -146,8 +157,8 @@ assetcare-projet-erp/
 │   ├── flux/            Définitions JSON des trois flux
 │   ├── email/           Modèle HTML et aperçus des e-mails reçus
 │   └── captures/        Concepteur des flux
-├── powerbi/             Tableau de bord (.pbix), données fictives, mesures DAX
-├── nav/                 Objets Dynamics NAV (prévu)
+├── powerbi/             Tableau de bord (.pbix, source Dataverse par OData), données fictives, mesures DAX
+├── nav/                 Note historique : la cible NAV a été remplacée par Dynamics 365 (D18)
 ├── docs/
 │   ├── 01…13-*.md       Cahier des charges, modélisation, décisions, réalisation
 │   ├── diagrammes/      Images UML + sources/ (PlantUML, draw.io, Graphviz, Excalidraw)
@@ -181,11 +192,13 @@ Chaque dossier a son propre `README.md`.
 
 ## Limites connues
 
-- Les règles de sécurité sont appliquées par l'application et les flux. Un accès direct à la base n'y est pas soumis : la protection côté serveur est prévue dans NAV.
+- Les rôles de sécurité Dataverse limitent la lecture et interdisent la suppression, mais une partie des règles de transition (qui peut passer un ticket à quel statut) reste appliquée par l'application et les flux.
+- Les tables sont liées par des identifiants en texte, pas par des colonnes de recherche : Dataverse ne garantit pas l'intégrité référentielle (D12).
+- Chaque utilisateur a besoin d'une licence Power Apps.
 - Le mode démonstration permet de prendre n'importe quel rôle. Il est à désactiver hors démonstration.
 - Les données sont **fictives**. Ne pas utiliser de données réelles ou confidentielles.
 
-Détails : [docs/13 §6](docs/13-realisation-power-platform.md#6-limites-connues).
+Détails : [docs/13 §10](docs/13-realisation-power-platform.md#10-limites-et-perspectives).
 
 ## Auteur
 

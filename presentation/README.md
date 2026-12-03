@@ -4,4 +4,4 @@
 |---|---|
 | `AssetCare.pptx` | support de soutenance |
 
-_À ajouter : lien vers la vidéo de démonstration._
+La vidéo de démonstration (5–8 min) est réalisée.

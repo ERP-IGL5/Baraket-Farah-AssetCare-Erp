@@ -1,4 +1,4 @@
-# AssetCare — Diagramme des cas d’utilisation (V0.3)
+# AssetCare — Diagramme des cas d’utilisation (V1.0)
 
 Le diagramme UML formel est disponible dans [`diagrammes/sources/plantuml/cas-utilisation.puml`](diagrammes/sources/plantuml/cas-utilisation.puml) (version draw.io : [`sources/drawio/`](diagrammes/sources/drawio/cas-utilisation.drawio)). Voici une vue simplifiée directement affichable dans GitHub :
 
